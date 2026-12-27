@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mudassir Data App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eaf7ff;color:#123}
+.hidden{display:none!important}
+button{cursor:pointer;border:none}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #bfe6ff;border-radius:12px;font-size:16px;background:#fff}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#38bdf8,#0284c7)}
+.card{background:#fff;width:100%;max-width:420px;padding:28px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.logo{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;background:#e0f2fe;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold}
+h1,h2{text-align:center;color:#0369a1}
+.sub{text-align:center;color:#64748b;margin:8px 0 18px}
+.btn{width:100%;padding:15px;border-radius:14px;background:#0ea5e9;color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
+.link{text-align:center;margin-top:16px;color:#0284c7;font-weight:bold;cursor:pointer}
+.msg{text-align:center;margin-top:12px;color:#dc2626;font-size:14px}
+.app{max-width:520px;margin:0 auto;padding-bottom:92px}
+.top{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;padding:24px 20px 34px;border-radius:0 0 28px 28px}
+.top small{opacity:.9}
+.top h2{color:#fff;text-align:left;margin-top:4px}
+.balance{background:#fff;margin:-22px 18px 0;padding:20px;border-radius:22px;box-shadow:0 8px 24px rgba(2,132,199,.18)}
+.balance p{color:#64748b;font-size:14px}
+.balance h2{text-align:left;font-size:32px;margin:6px 0}
+.row{display:flex;gap:12px}
+.row>*{flex:1}
+.smallBtn{padding:13px;border-radius:13px;background:#0ea5e9;color:#fff;font-weight:bold;width:100%}
+.lightBtn{padding:13px;border-radius:13px;background:#e0f2fe;color:#0369a1;font-weight:bold;width:100%}
+.section{padding:22px 18px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.service{background:#fff;border-radius:18px;padding:16px 6px;text-align:center;box-shadow:0 4px 14px rgba(2,132,199,.10);cursor:pointer}
+.service .ic{font-size:27px;margin-bottom:8px}
+.service span{font-size:13px;font-weight:bold;color:#334155}
+.page{padding:22px 18px}
+.page h2{text-align:left;margin-bottom:16px}
+.box{background:#fff;padding:20px;border-radius:20px;box-shadow:0 4px 14px rgba(2,132,199,.10)}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.network{text-align:center;cursor:pointer}
+.network .circle{width:62px;height:62px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;border:3px solid transparent}
+.network.active .circle{border-color:#0ea5e9;transform:scale(1.06)}
+.mtn{background:#ffcc00;color:#000}
+.glo{background:#00a651;color:#fff}
+.airtel{background:#ed1c24;color:#fff}
+.mobile9{background:#006341;color:#fff}
+.network span{font-size:13px;font-weight:bold}
+.tx{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;box-shadow:0 4px 14px rgba(2,132,199,.08)}
+.tx small{color:#64748b}
+.pending{color:#d97706;font-weight:bold}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:#fff;display:flex;justify-content:space-around;padding:12px 6px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.10)}
+.bottom div{text-align:center;font-size:12px;color:#64748b;cursor:pointer}
+.bottom .active{color:#0284c7;font-weight:bold}
+.bottom b{display:block;font-size:22px;margin-bottom:3px}
+.notice{background:#e0f2fe;color:#075985;padding:15px;border-radius:14px;line-height:1.5;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<div id="authPage" class="auth">
+  <div class="card">
+    <div class="logo">M</div>
+    <h1>Mudassir Data App</h1>
+    <p class="sub">Cheap Data, Airtime and Bills Payment</p>
+
+    <div id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button class="btn" onclick="login()">Login</button>
+      <p class="link" onclick="showRegister()">No account? Register</p>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <input id="regName" type="text" placeholder="Full name">
+      <input id="regPhone" type="tel" placeholder="Phone number">
+      <input id="regEmail" type="email" placeholder="Email address">
+      <input id="regPassword" type="password" placeholder="Create password">
+      <button class="btn" onclick="register()">Register</button>
+      <p class="link" onclick="showLogin()">Already have an account? Login</p>
+    </div>
+
+    <p id="authMsg" class="msg"></p>
+  </div>
+</div>
+
+<div id="appPage" class="app hidden">
+  <div id="homePage">
+    <div class="top">
+      <small>Welcome back</small>
+      <h2 id="userName">User</h2>
+    </div>
+
+    <div class="balance">
+      <p>Account Balance</p>
+      <h2 id="balance">₦0.00</h2>
+      <p>Referral Bonus: <b id="bonus">₦0.00</b></p>
+      <div class="row" style="margin-top:16px">
+        <button class="smallBtn" onclick="showPage('walletPage')">+ Fund Wallet</button>
+        <button class="lightBtn" onclick="showPage('dataPage')">Buy Data</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Our Services</h3>
+      <div class="grid">
+        <div class="service" onclick="showPage('dataPage')"><div class="ic">🌐</div><span>Data</span></div>
+        <div class="service" onclick="showPage('airtimePage')"><div class="ic">📱</div><span>Airtime</span></div>
+        <div class="service" onclick="comingSoon('Cable TV')"><div class="ic">📺</div><span>Cable</span></div>
+        <div class="service" onclick="comingSoon('Electricity')"><div class="ic">💡</div><span>Electricity</span></div>
+        <div class="service" onclick="comingSoon('Data Card')"><div class="ic">💳</div><span>Data Card</span></div>
+        <div class="service" onclick="comingSoon('Bonus to Wallet')"><div class="ic">🎁</div><span>Bonus</span></div>
+        <div class="service" onclick="comingSoon('Airtime to Cash')"><div class="ic">💵</div><span>Airtime Cash</span></div>
+        <div class="service" onclick="comingSoon('Recharge Pin')"><div class="ic">🔢</div><span>Pin</span></div>
+        <div class="service" onclick="comingSoon('Edu Pin')"><div class="ic">🎓</div><span>Edu Pin</span></div>
+        <div class="service" onclick="comingSoon('My Referrals')"><div class="ic">👥</div><span>Referrals</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dataPage" class="page hidden">
+    <h2>Buy Data</h2>
+    <div class="box">
+      <b>Select Network</b>
+      <div class="networks" id="dataNetworks"></div>
+      <input id="dataPhone" type="tel" placeholder="Phone number">
+      <select id="dataPlan">
+        <option value="500MB|150">500MB - ₦150</option>
+        <option value="1GB|280">1GB - ₦280</option>
+        <option value="2GB|550">2GB - ₦550</option>
+        <option value="3GB|820">3GB - ₦820</option>
+        <option value="5GB|1350">5GB - ₦1,350</option>
+        <option value="10GB|2650">10GB - ₦2,650</option>
+      </select>
+      <button class="btn" onclick="buyData()">Buy Data</button>
+      <p id="dataMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="airtimePage" class="page hidden">
+    <h2>Buy Airtime</h2>
+    <div class="box">
+      <b>Select Network</b>
+      <div class="networks" id="airtimeNetworks"></div>
+      <input id="airtimePhone" type="tel" placeholder="Phone number">
+      <input id="airtimeAmount" type="number" placeholder="Amount">
+      <button class="btn" onclick="buyAirtime()">Buy Airtime</button>
+      <p id="airtimeMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="walletPage" class="page hidden">
+    <h2>Fund Wallet</h2>
+    <div class="box">
+      <div class="notice">
+        Automatic bank transfer will appear here after we connect Paystack.
+        Your personal account number will be generated here, and your balance
+        will increase automatically after payment.
+      </div>
+      <p>Current Balance</p>
+      <h2 id="walletBalance" style="text-align:left">₦0.00</h2>
+    </div>
+  </div>
+
+  <div id="transactionsPage" class="page hidden">
+    <h2>Transactions</h2>
+    <div id="txList"><p>No transactions yet.</p></div>
+  </div>
+
+  <div id="profilePage" class="page hidden">
+    <h2>Profile</h2>
+    <div class="box">
+      <p><b>Name:</b> <span id="profileName"></span></p><br>
+      <p><b>Email:</b> <span id="profileEmail"></span></p><br>
+      <p><b>Phone:</b> <span id="profilePhone"></span></p>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div id="nav-homePage" class="active" onclick="showPage('homePage')"><b>⌂</b>Home</div>
+    <div id="nav-transactionsPage" onclick="showPage('transactionsPage')"><b>⇄</b>Transactions</div>
+    <div id="nav-walletPage" onclick="showPage('walletPage')"><b>▣</b>Wallet</div>
+    <div id="nav-profilePage" onclick="showPage('profilePage')"><b>◉</b>Profile</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDMOLaDMWH_0vkgctYExP1d6feWfXPmsts",
+  authDomain: "mudassir-data-app.firebaseapp.com",
+  projectId: "mudassir-data-app",
+  storageBucket: "mudassir-data-app.firebasestorage.app",
+  messagingSenderId: "707950306456",
+  appId: "1:707950306456:web:c74746a8358c6a724d1ced"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let userData = null;
+let selectedDataNetwork = "MTN";
+let selectedAirtimeNetwork = "MTN";
+
+const networks = [
+  {name:"MTN", cls:"mtn", label:"MTN"},
+  {name:"Glo", cls:"glo", label:"glo"},
+  {name:"Airtel", cls:"airtel", label:"airtel"},
+  {name:"9mobile", cls:"mobile9", label:"9mobile"}
+];
+
+function renderNetworks(id, type){
+  const box = document.getElementById(id);
+  box.innerHTML = networks.map(n => `
+    <div class="network ${n.name==="MTN" ? "active" : ""}" onclick="selectNetwork('${type}','${n.name}',this)">
+      <div class="circle ${n.cls}">${n.label}</div>
+      <span>${n.name}</span>
+    </div>`).join("");
+}
+renderNetworks("dataNetworks","data");
+renderNetworks("airtimeNetworks","airtime");
+
+window.selectNetwork = function(type, name, el){
+  el.parentElement.querySelectorAll(".network").forEach(x => x.classList.remove("active"));
+  el.classList.add("active");
+  if(type === "data") selectedDataNetwork = name;
+  else selectedAirtimeNetwork = name;
+};
+
+window.showRegister = () => {
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("registerForm").classList.remove("hidden");
+};
+window.showLogin = () => {
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+};
+window.showPage = function(id){
+  ["homePage","dataPage","airtimePage","walletPage","transactionsPage","profilePage"]
+    .forEach(p => document.getElementById(p).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".bottom div").forEach(x => x.classList.remove("active"));
+  const nav = document.getElementById("nav-" + id);
+  if(nav) nav.classList.add("active");
+  window.scrollTo(0,0);
+};
+window.comingSoon = name => alert(name + " will be connected soon.");
+
+function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
+function setMsg(text){ document.getElementById("authMsg").textContent = text; }
+
+window.register = async function(){
+  const name = document.getElementById("regName").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  if(!name || !phone || !email || !password) return setMsg("Fill all the boxes.");
+  try{
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+    await setDoc(doc(db,"users",result.user.uid),{
+      name, phone, email, balance:0, bonus:0, createdAt:serverTimestamp()
+    });
+  }catch(e){ setMsg(e.message); }
+};
+
+window.login = async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  try{ await signInWithEmailAndPassword(auth,email,password); }
+  catch(e){ setMsg("Email or password is not correct."); }
+};
+
+window.logout = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if(!user){
+    document.getElementById("authPage").classList.remove("hidden");
+    document.getElementById("appPage").classList.add("hidden");
+    return;
+  }
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+
+  const userRef = doc(db,"users",user.uid);
+  const snap = await getDoc(userRef);
+  if(!snap.exists()){
+    await setDoc(userRef,{name:"User",phone:"",email:user.email,balance:0,bonus:0,createdAt:serverTimestamp()});
+  }
+
+  onSnapshot(userRef, s => {
+    userData = s.data();
+    document.getElementById("userName").textContent = userData.name || "User";
+    document.getElementById("balance").textContent = money(userData.balance);
+    document.getElementById("walletBalance").textContent = money(userData.balance);
+    document.getElementById("bonus").textContent = money(userData.bonus);
+    document.getElementById("profileName").textContent = userData.name || "";
+    document.getElementById("profileEmail").textContent = userData.email || user.email;
+    document.getElementById("profilePhone").textContent = userData.phone || "";
+  });
+
+  const txQuery = query(collection(db,"users",user.uid,"transactions"),orderBy("createdAt","desc"));
+  onSnapshot(txQuery, s => {
+    const list = document.getElementById("txList");
+    if(s.empty){ list.innerHTML = "<p>No transactions yet.</p>"; return; }
+    list.innerHTML = s.docs.map(d => {
+      const t = d.data();
+      return `<div class="tx">
+        <div><b>${t.title}</b><br><small>${t.phone || ""}</small><br>
+        <small class="pending">${t.status}</small></div>
+        <b>${money(t.amount)}</b>
+      </div>`;
+    }).join("");
+  });
+});
+
+async function purchase(title, phone, amount, msgId){
+  const msg = document.getElementById(msgId);
+  if(!phone || phone.length < 10) return msg.textContent = "Enter a correct phone number.";
+  if(!amount || amount <= 0) return msg.textContent = "Enter a correct amount.";
+  if((userData.balance || 0) < amount) return msg.textContent = "Insufficient balance. Fund your wallet first.";
+
+  try{
+    const userRef = doc(db,"users",currentUser.uid);
+    await runTransaction(db, async transaction => {
+      const snap = await transaction.get(userRef);
+      const balance = snap.data().balance || 0;
+      if(balance < amount) throw new Error("Insufficient balance.");
+      transaction.update(userRef,{balance:balance - amount});
+    });
+
+    await addDoc(collection(db,"users",currentUser.uid,"transactions"),{
+      title, phone, amount, status:"Pending", createdAt:serverTimestamp()
+    });
+
+    msg.style.color = "#059669";
+    msg.textContent = "Order received successfully.";
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }
+}
+
+window.buyData = function(){
+  const phone = document.getElementById("dataPhone").value.trim();
+  const [plan, price] = document.getElementById("dataPlan").value.split("|");
+  purchase(selectedDataNetwork + " Data " + plan, phone, Number(price), "dataMsg");
+};
+
+window.buyAirtime = function(){
+  const phone = document.getElementById("airtimePhone").value.trim();
+  const amount = Number(document.getElementById("airtimeAmount").value);
+  purchase(selectedAirtimeNetwork + " Airtime", phone, amount, "airtimeMsg");
+};
+</script>
+</body>
+</html>
