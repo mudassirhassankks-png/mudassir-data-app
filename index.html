@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mudassir Data App</title>
-<script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#eaf7ff;color:#123}
@@ -30,12 +29,11 @@ h1,h2{text-align:center;color:#0369a1}
 .row{display:flex;gap:12px}
 .row>*{flex:1}
 .smallBtn{padding:13px;border-radius:13px;background:#0ea5e9;color:#fff;font-weight:bold;width:100%}
-.lightBtn{padding:13px;border-radius:13px;background:#e0f2fe;color:#0369a1;font-weight:bold;width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+.lightBtn{padding:13px;border-radius:13px;background:#e0f2fe;color:#0369a1;font-weight:bold;width:100%}
 .section{padding:22px 18px 0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-.service{background:#fff;border-radius:18px;padding:16px 6px;text-align:center;box-shadow:0 4px 14px rgba(2,132,199,.10);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.service .ic{margin-bottom:8px;height:40px;display:flex;align-items:center;justify-content:center}
-.icon-box{width:40px;height:40px;border-radius:12px;background:#e0f2fe;color:#0284c7;display:flex;align-items:center;justify-content:center}
+.service{background:#fff;border-radius:18px;padding:16px 6px;text-align:center;box-shadow:0 4px 14px rgba(2,132,199,.10);cursor:pointer}
+.service .ic{font-size:26px;margin-bottom:8px}
 .service span{font-size:12.5px;font-weight:bold;color:#334155}
 .page{padding:22px 18px}
 .page h2{text-align:left;margin-bottom:16px}
@@ -68,14 +66,12 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="logo">M</div>
     <h1>Mudassir Data App</h1>
     <p class="sub">Cheap Data, Airtime and Bills Payment</p>
-
     <div id="loginForm">
       <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
       <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
       <button class="btn" onclick="login()">Login</button>
       <p class="link" onclick="showRegister()">No account? Register</p>
     </div>
-
     <div id="registerForm" class="hidden">
       <input id="regName" type="text" placeholder="Full name">
       <input id="regPhone" type="tel" placeholder="Phone number">
@@ -84,108 +80,35 @@ h1,h2{text-align:center;color:#0369a1}
       <button class="btn" onclick="register()">Register</button>
       <p class="link" onclick="showLogin()">Already have an account? Login</p>
     </div>
-
     <p id="authMsg" class="msg"></p>
   </div>
 </div>
 
 <div id="appPage" class="app hidden">
   <div id="homePage">
-    <div class="top">
-      <small>Welcome back</small>
-      <h2 id="userName">User</h2>
-    </div>
-
+    <div class="top"><small>Welcome back</small><h2 id="userName">User</h2></div>
     <div class="balance">
       <p>Account Balance</p>
       <h2 id="balance">₦0.00</h2>
       <p>Referral Bonus: <b id="bonus">₦0.00</b></p>
       <div class="row" style="margin-top:16px">
         <button class="smallBtn" onclick="showPage('walletPage')">+ Fund Wallet</button>
-        <button class="lightBtn" onclick="showPage('dataPage')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
-            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-            <line x1="12" y1="20" x2="12.01" y2="20"/>
-          </svg>
-          Buy Data
-        </button>
+        <button class="lightBtn" onclick="showPage('dataPage')">Buy Data</button>
       </div>
     </div>
-
     <div class="section">
       <h3>Our Services</h3>
       <div class="grid">
-        <div class="service" onclick="showPage('dataPage')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-          </div></div>
-          <span>Data</span>
-        </div>
-
-        <div class="service" onclick="showPage('airtimePage')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-          </div></div>
-          <span>Airtime</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Cable TV')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><polyline points="8 2 12 6 16 2"/></svg>
-          </div></div>
-          <span>Cable</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Electricity')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div></div>
-          <span>Electricity</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Data Card')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          </div></div>
-          <span>Data Card</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Bonus to Wallet')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-          </div></div>
-          <span>Bonus</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Airtime to Cash')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
-          </div></div>
-          <span>Airtime Cash</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Recharge Pin')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="4" height="4"/><rect x="10" y="4" width="4" height="4"/><rect x="16" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="10" y="16" width="4" height="4"/></svg>
-          </div></div>
-          <span>Pin</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('Edu Pin')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-          </div></div>
-          <span>Edu Pin</span>
-        </div>
-
-        <div class="service" onclick="comingSoon('My Referrals')">
-          <div class="ic"><div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div></div>
-          <span>Referrals</span>
-        </div>
+        <div class="service" onclick="showPage('dataPage')"><div class="ic">📶</div><span>Data</span></div>
+        <div class="service" onclick="showPage('airtimePage')"><div class="ic">📱</div><span>Airtime</span></div>
+        <div class="service" onclick="comingSoon('Cable TV')"><div class="ic">📺</div><span>Cable</span></div>
+        <div class="service" onclick="comingSoon('Electricity')"><div class="ic">⚡</div><span>Electricity</span></div>
+        <div class="service" onclick="comingSoon('Data Card')"><div class="ic">💳</div><span>Data Card</span></div>
+        <div class="service" onclick="comingSoon('Bonus to Wallet')"><div class="ic">🎁</div><span>Bonus</span></div>
+        <div class="service" onclick="comingSoon('Airtime to Cash')"><div class="ic">💵</div><span>Airtime Cash</span></div>
+        <div class="service" onclick="comingSoon('Recharge Pin')"><div class="ic">🔢</div><span>Pin</span></div>
+        <div class="service" onclick="comingSoon('Edu Pin')"><div class="ic">🎓</div><span>Edu Pin</span></div>
+        <div class="service" onclick="comingSoon('My Referrals')"><div class="ic">👥</div><span>Referrals</span></div>
       </div>
     </div>
   </div>
@@ -196,14 +119,8 @@ h1,h2{text-align:center;color:#0369a1}
       <b>Select Network</b>
       <div class="networks" id="dataNetworks"></div>
       <input id="dataPhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
-      <select id="dataPlan">
-        <option value="500MB|300">500MB - ₦300</option>
-        <option value="1GB|550">1GB - ₦550</option>
-        <option value="2GB|1050">2GB - ₦1,050</option>
-        <option value="3GB|1550">3GB - ₦1,550</option>
-        <option value="5GB|2500">5GB - ₦2,500</option>
-        <option value="10GB|4900">10GB - ₦4,900</option>
-      </select>
+      <select id="dataPlan"><option value="1GB">1GB</option></select>
+      <p id="dataPrice" style="font-weight:bold;color:#0369a1"></p>
       <button id="buyDataBtn" class="btn" onclick="buyData()">Buy Data</button>
       <p id="dataMsg" class="msg"></p>
     </div>
@@ -226,9 +143,7 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="box">
       <p>Current Balance</p>
       <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
-      <div class="notice">
-        Fund your wallet securely via Paystack using Card, Bank Transfer, or USSD. Balance updates automatically after payment.
-      </div>
+      <div class="notice">Fund your wallet securely via Paystack using Card, Bank Transfer, or USSD. Balance updates automatically after payment.</div>
       <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
       <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
       <button class="btn" onclick="payWithPaystack()">Pay with Paystack</button>
@@ -262,7 +177,7 @@ h1,h2{text-align:center;color:#0369a1}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDMOLaDMWH_0vkgctYExP1d6feWfXPmsts",
@@ -273,13 +188,8 @@ const firebaseConfig = {
   appId: "1:707950306456:web:c74746a8358c6a724d1ced"
 };
 
-const PAYSTACK_PUBLIC_KEY = "pk_test_03296ddce56fff5baf3dbb48aa548b6ae4621df2";
-// const PAYSTACK_PUBLIC_KEY = "pk_live_1cb1d6e026ef5ff179c621b52ee95f3d6443a160";
-
-const CLUBKONNECT_PROXY_URL = "https://your-domain.com/api.php";
-
-const NETWORK_CODES = { MTN: "01", Glo: "02", "9mobile": "03", Airtel: "04" };
-const PLAN_CODES = { "500MB": "500", "1GB": "1000", "2GB": "2000", "3GB": "3000", "5GB": "5000", "10GB": "10000" };
+const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
+const DATA_PRICES = { MTN: 500, Glo: 420, Airtel: 580, "9mobile": 590 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -298,24 +208,27 @@ const networks = [
   {name:"9mobile", cls:"mobile9", label:"9mobile"}
 ];
 
+function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
+function updateDataPrice(){
+  document.getElementById("dataPrice").textContent =
+    selectedDataNetwork + " 1GB - " + money(DATA_PRICES[selectedDataNetwork]);
+}
 function renderNetworks(id, type){
-  const box = document.getElementById(id);
-  box.innerHTML = networks.map(n => `
+  document.getElementById(id).innerHTML = networks.map(n => `
     <div class="network ${n.name==="MTN" ? "active" : ""}" onclick="selectNetwork('${type}','${n.name}',this)">
-      <div class="circle ${n.cls}">${n.label}</div>
-      <span>${n.name}</span>
+      <div class="circle ${n.cls}">${n.label}</div><span>${n.name}</span>
     </div>`).join("");
 }
 renderNetworks("dataNetworks","data");
 renderNetworks("airtimeNetworks","airtime");
+updateDataPrice();
 
 window.selectNetwork = function(type, name, el){
   el.parentElement.querySelectorAll(".network").forEach(x => x.classList.remove("active"));
   el.classList.add("active");
-  if(type === "data") selectedDataNetwork = name;
+  if(type === "data"){ selectedDataNetwork = name; updateDataPrice(); }
   else selectedAirtimeNetwork = name;
 };
-
 window.showRegister = () => {
   document.getElementById("loginForm").classList.add("hidden");
   document.getElementById("registerForm").classList.remove("hidden");
@@ -334,8 +247,6 @@ window.showPage = function(id){
   window.scrollTo(0,0);
 };
 window.comingSoon = name => alert(name + " will be connected soon.");
-
-function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
 function setMsg(text){ document.getElementById("authMsg").textContent = text; }
 function cleanPhone(p){ return String(p || "").replace(/\D/g, ""); }
 
@@ -347,19 +258,15 @@ window.register = async function(){
   if(!name || phone.length < 10 || !email || password.length < 6) return setMsg("Fill all boxes properly (password >= 6 chars).");
   try{
     const result = await createUserWithEmailAndPassword(auth,email,password);
-    await setDoc(doc(db,"users",result.user.uid),{
-      name, phone, email, balance:0, bonus:0, createdAt:serverTimestamp()
-    });
+    await setDoc(doc(db,"users",result.user.uid),{name, phone, email, balance:0, bonus:0, createdAt:serverTimestamp()});
   }catch(e){ setMsg(e.message); }
 };
-
 window.login = async function(){
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  try{ await signInWithEmailAndPassword(auth,email,password); }
+  try{ await signInWithEmailAndPassword(auth,
+    document.getElementById("loginEmail").value.trim(),
+    document.getElementById("loginPassword").value); }
   catch(e){ setMsg("Email or password is not correct."); }
 };
-
 window.logout = () => signOut(auth);
 
 onAuthStateChanged(auth, async user => {
@@ -371,13 +278,11 @@ onAuthStateChanged(auth, async user => {
   }
   document.getElementById("authPage").classList.add("hidden");
   document.getElementById("appPage").classList.remove("hidden");
-
   const userRef = doc(db,"users",user.uid);
   const snap = await getDoc(userRef);
   if(!snap.exists()){
     await setDoc(userRef,{name:"User",phone:"",email:user.email,balance:0,bonus:0,createdAt:serverTimestamp()});
   }
-
   onSnapshot(userRef, s => {
     userData = s.data() || {};
     document.getElementById("userName").textContent = userData.name || "User";
@@ -388,24 +293,32 @@ onAuthStateChanged(auth, async user => {
     document.getElementById("profileEmail").textContent = userData.email || user.email;
     document.getElementById("profilePhone").textContent = userData.phone || "";
   });
-
   const txQuery = query(collection(db,"users",user.uid,"transactions"),orderBy("createdAt","desc"));
   onSnapshot(txQuery, s => {
     const list = document.getElementById("txList");
     if(s.empty){ list.innerHTML = "<p>No transactions yet.</p>"; return; }
     list.innerHTML = s.docs.map(d => {
       const t = d.data();
-      const statusCls = t.status === "Success" ? "success" : (t.status === "Failed" ? "failed" : "pending");
-      return `<div class="tx">
-        <div><b>${t.title}</b><br><small>${t.phone || ""}</small><br>
-        <small class="${statusCls}">${t.status}</small></div>
-        <b>${money(t.amount)}</b>
-      </div>`;
+      const st = String(t.status || "");
+      const cls = st.includes("Success") ? "success" : (st.includes("Failed") ? "failed" : "pending");
+      return `<div class="tx"><div><b>${t.title}</b><br><small>${t.phone || ""}</small><br><small class="${cls}">${t.status}</small></div><b>${money(t.amount)}</b></div>`;
     }).join("");
   });
 });
 
-window.payWithPaystack = function() {
+async function callBackend(path, body){
+  const token = await currentUser.getIdToken();
+  const r = await fetch(BACKEND_URL + path, {
+    method: "POST",
+    headers: {"Content-Type":"application/json", "Authorization":"Bearer " + token},
+    body: JSON.stringify(body)
+  });
+  const d = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(d.error || d.message || "Server error");
+  return d;
+}
+
+window.payWithPaystack = async function(){
   const msg = document.getElementById("walletMsg");
   const amount = Number(document.getElementById("fundAmount").value);
   if(!currentUser) return;
@@ -414,151 +327,47 @@ window.payWithPaystack = function() {
     msg.textContent = "Please enter at least ₦100.";
     return;
   }
-  msg.textContent = "";
-
-  const handler = PaystackPop.setup({
-    key: PAYSTACK_PUBLIC_KEY,
-    email: currentUser.email,
-    amount: amount * 100,
-    currency: "NGN",
-    ref: "MDA-" + Date.now() + "-" + Math.floor(Math.random() * 100000),
-    callback: function(response){ creditUserWallet(amount, response.reference); },
-    onClose: function(){
-      msg.style.color = "#d97706";
-      msg.textContent = "Payment cancelled.";
-    }
-  });
-  handler.openIframe();
+  msg.style.color = "#0369a1";
+  msg.textContent = "Please wait, opening Paystack...";
+  try{
+    const d = await callBackend("/api/fund", {amount});
+    window.location.href = d.url;
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }
 };
 
-async function creditUserWallet(amount, reference){
-  const msg = document.getElementById("walletMsg");
-  try{
-    const userRef = doc(db,"users",currentUser.uid);
-    await runTransaction(db, async tx => {
-      const snap = await tx.get(userRef);
-      const cur = snap.data()?.balance || 0;
-      tx.update(userRef, { balance: cur + amount });
-    });
-    await addDoc(collection(db,"users",currentUser.uid,"transactions"),{
-      title: "Wallet Funding (Paystack)",
-      phone: "Ref: " + reference,
-      amount,
-      status: "Success",
-      createdAt: serverTimestamp()
-    });
-    document.getElementById("fundAmount").value = "";
-    msg.style.color = "#059669";
-    msg.textContent = "Wallet funded successfully with " + money(amount) + "!";
-  }catch(e){
-    msg.style.color = "#dc2626";
-    msg.textContent = "Error updating balance: " + e.message;
-  }
-}
-
-async function refundUserWallet(amount){
-  const userRef = doc(db,"users",currentUser.uid);
-  await runTransaction(db, async tx => {
-    const snap = await tx.get(userRef);
-    const cur = snap.data()?.balance || 0;
-    tx.update(userRef, { balance: cur + amount });
-  });
-}
-
-async function purchase(payload){
+window.buyData = async function(){
   if(isOrdering) return;
-  const {title, phone: rawPhone, amount, msgId, btnId, type, networkName, planCode} = payload;
-  const msg = document.getElementById(msgId);
-  const btn = document.getElementById(btnId);
-  const phone = cleanPhone(rawPhone);
-
+  const msg = document.getElementById("dataMsg");
+  const btn = document.getElementById("buyDataBtn");
+  const phone = cleanPhone(document.getElementById("dataPhone").value);
+  const price = DATA_PRICES[selectedDataNetwork];
   msg.style.color = "#dc2626";
-  if(phone.length < 10) return msg.textContent = "Enter a correct phone number.";
-  if(!amount || amount <= 0) return msg.textContent = "Enter a correct amount.";
-  if((userData?.balance || 0) < amount) return msg.textContent = "Insufficient balance. Fund your wallet first.";
-
+  if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct phone number.";
+  if((userData?.balance || 0) < price) return msg.textContent = "Insufficient balance. Fund your wallet first.";
   isOrdering = true;
-  if(btn) btn.disabled = true;
-
-  const requestId = "MDA-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
-  const userRef = doc(db,"users",currentUser.uid);
-
+  btn.disabled = true;
+  msg.style.color = "#0369a1";
+  msg.textContent = "Processing, please wait...";
   try{
-    msg.style.color = "#0369a1";
-    msg.textContent = "Processing order with ClubKonnect...";
-
-    await runTransaction(db, async tx => {
-      const snap = await tx.get(userRef);
-      const cur = snap.data()?.balance || 0;
-      if(cur < amount) throw new Error("Insufficient balance.");
-      tx.update(userRef, { balance: cur - amount });
-    });
-
-    const res = await fetch(CLUBKONNECT_PROXY_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type, network: NETWORK_CODES[networkName], phone, amount, planCode, requestId })
-    });
-    const result = await res.json();
-    const statusText = String(result?.data?.status || result?.raw || "").toUpperCase();
-    const delivered = result.ok && (
-      statusText.includes("ORDER_RECEIVED") ||
-      statusText.includes("ORDER_COMPLETED") ||
-      statusText.includes("SUCCESS")
-    );
-
-    if(!delivered){
-      await refundUserWallet(amount);
-      await addDoc(collection(db,"users",currentUser.uid,"transactions"),{
-        title, phone, amount, status: "Failed", requestId, createdAt: serverTimestamp()
-      });
-      msg.style.color = "#dc2626";
-      msg.textContent = "Order failed. Balance refunded.";
-      return;
-    }
-
-    await addDoc(collection(db,"users",currentUser.uid,"transactions"),{
-      title, phone, amount, status: "Success", requestId, createdAt: serverTimestamp()
-    });
+    const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, phone});
     msg.style.color = "#059669";
-    msg.textContent = "Delivered successfully via ClubKonnect!";
+    msg.textContent = d.message || "Data delivered successfully!";
   }catch(e){
-    await refundUserWallet(amount).catch(()=>{});
     msg.style.color = "#dc2626";
-    msg.textContent = e.message || "Order error.";
+    msg.textContent = e.message;
   }finally{
     isOrdering = false;
-    if(btn) btn.disabled = false;
+    btn.disabled = false;
   }
-}
-
-window.buyData = function(){
-  const phone = document.getElementById("dataPhone").value.trim();
-  const [plan, price] = document.getElementById("dataPlan").value.split("|");
-  purchase({
-    title: selectedDataNetwork + " Data " + plan,
-    phone,
-    amount: Number(price),
-    msgId: "dataMsg",
-    btnId: "buyDataBtn",
-    type: "data",
-    networkName: selectedDataNetwork,
-    planCode: PLAN_CODES[plan] || ""
-  });
 };
 
 window.buyAirtime = function(){
-  const phone = document.getElementById("airtimePhone").value.trim();
-  const amount = Number(document.getElementById("airtimeAmount").value);
-  purchase({
-    title: selectedAirtimeNetwork + " Airtime",
-    phone,
-    amount,
-    msgId: "airtimeMsg",
-    btnId: "buyAirtimeBtn",
-    type: "airtime",
-    networkName: selectedAirtimeNetwork
-  });
+  const msg = document.getElementById("airtimeMsg");
+  msg.style.color = "#d97706";
+  msg.textContent = "Airtime will be connected soon.";
 };
 </script>
 </body>
