@@ -23,7 +23,6 @@ h1,h2{text-align:center;color:#0369a1}
 .top{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;padding:24px 20px 34px;border-radius:0 0 28px 28px}
 .top small{opacity:.9}
 .top h2{color:#fff;text-align:left;margin-top:4px}
-.badge{display:inline-block;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:10px;font-size:11px;margin-top:6px}
 .balance{background:#fff;margin:-22px 18px 0;padding:20px;border-radius:22px;box-shadow:0 8px 24px rgba(2,132,199,.18)}
 .balance p{color:#64748b;font-size:14px}
 .balance h2{text-align:left;font-size:32px;margin:6px 0}
@@ -90,7 +89,6 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="top">
       <small>Welcome back</small>
       <h2 id="userName">User</h2>
-      <span class="badge">TEST MODE</span>
     </div>
     <div class="balance">
       <p>Account Balance</p>
@@ -152,10 +150,10 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="box">
       <p>Current Balance</p>
       <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
-      <div class="notice"><b>Test Mode:</b> Shigar da adadin kuɗin da kake so don gwaji, zai ƙaru a balance ɗinka kai tsaye.</div>
+      <div class="notice">Za a kai ka shafin Paystack don biyan kudi cikin aminci. Bayan biya, balance dinka zai karu.</div>
       <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
       <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
-      <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet (Test Mode)</button>
+      <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet</button>
       <p id="walletMsg" class="msg"></p>
     </div>
   </div>
@@ -186,7 +184,7 @@ h1,h2{text-align:center;color:#0369a1}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, collection, onSnapshot, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDMOLaDMWH_0vkgctYExP1d6feWfXPmsts",
@@ -197,8 +195,6 @@ const firebaseConfig = {
   appId: "1:707950306456:web:c74746a8358c6a724d1ced"
 };
 
-// Sanya true idan kana son gwaji (Test Mode), false idan zaka hada da Live Backend
-const TEST_MODE = true;
 const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
 const DATA_PRICES = {
@@ -337,11 +333,16 @@ onAuthStateChanged(auth, async user => {
 
 async function callBackend(path, body){
   const token = await currentUser.getIdToken();
-  const r = await fetch(BACKEND_URL + path, {
-    method: "POST",
-    headers: {"Content-Type":"application/json", "Authorization":"Bearer " + token},
-    body: JSON.stringify(body)
-  });
+  let r;
+  try{
+    r = await fetch(BACKEND_URL + path, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Authorization":"Bearer " + token},
+      body: JSON.stringify(body)
+    });
+  }catch(e){
+    throw new Error("Ba a samu backend ba. Ka jira minti daya sannan ka sake gwadawa.");
+  }
   const d = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error(d.error || d.message || "Server error");
   return d;
@@ -359,32 +360,15 @@ window.payWithPaystack = async function(){
   }
   btn.disabled = true;
   msg.style.color = "#0369a1";
-  msg.textContent = "Please wait...";
-
+  msg.textContent = "Opening Paystack, please wait...";
   try{
-    if(TEST_MODE){
-      const userRef = doc(db, "users", currentUser.uid);
-      await updateDoc(userRef, { balance: increment(amount) });
-      await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
-        title: "Wallet Funding (Test Mode)",
-        phone: userData?.phone || "",
-        amount: amount,
-        type: "credit",
-        status: "Success",
-        createdAt: serverTimestamp()
-      });
-      document.getElementById("fundAmount").value = "";
-      msg.style.color = "#059669";
-      msg.textContent = money(amount) + " added to your wallet!";
-    } else {
-      msg.textContent = "Opening Paystack...";
-      const d = await callBackend("/api/fund", {amount});
-      window.location.href = d.url;
-    }
+    const d = await callBackend("/api/fund", {amount});
+    const url = d.url || d.authorization_url || d.data?.authorization_url;
+    if(!url) throw new Error("Paystack link bai zo ba daga backend.");
+    window.location.href = url;
   }catch(e){
     msg.style.color = "#dc2626";
     msg.textContent = e.message;
-  }finally{
     btn.disabled = false;
   }
 };
@@ -408,27 +392,10 @@ window.buyData = async function(){
   msg.textContent = "Processing, please wait...";
 
   try{
-    if(TEST_MODE){
-      // Rage balance a Firestore kai tsaye
-      const userRef = doc(db, "users", currentUser.uid);
-      await updateDoc(userRef, { balance: increment(-price) });
-      // Rubuta transaction
-      await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
-        title: `${selectedDataNetwork} ${plan} Data`,
-        phone: phone,
-        amount: price,
-        type: "debit",
-        status: "Success",
-        createdAt: serverTimestamp()
-      });
-      document.getElementById("dataPhone").value = "";
-      msg.style.color = "#059669";
-      msg.textContent = `Success! ${selectedDataNetwork} ${plan} sent to ${phone}.`;
-    } else {
-      const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone});
-      msg.style.color = "#059669";
-      msg.textContent = d.message || "Data delivered successfully!";
-    }
+    const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone});
+    document.getElementById("dataPhone").value = "";
+    msg.style.color = "#059669";
+    msg.textContent = d.message || `Success! ${selectedDataNetwork} ${plan} sent to ${phone}.`;
   }catch(e){
     msg.style.color = "#dc2626";
     msg.textContent = e.message;
@@ -458,25 +425,11 @@ window.buyAirtime = async function(){
   msg.textContent = "Processing, please wait...";
 
   try{
-    if(TEST_MODE){
-      const userRef = doc(db, "users", currentUser.uid);
-      await updateDoc(userRef, { balance: increment(-amount) });
-      await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
-        title: `${selectedAirtimeNetwork} Airtime`,
-        phone: phone,
-        amount: amount,
-        type: "debit",
-        status: "Success",
-        createdAt: serverTimestamp()
-      });
-      document.getElementById("airtimePhone").value = "";
-      document.getElementById("airtimeAmount").value = "";
-      msg.style.color = "#059669";
-      msg.textContent = `Success! ${money(amount)} ${selectedAirtimeNetwork} airtime sent to ${phone}.`;
-    } else {
-      msg.style.color = "#d97706";
-      msg.textContent = "Airtime live API will be connected soon.";
-    }
+    const d = await callBackend("/api/buy-airtime", {network: selectedAirtimeNetwork, amount, phone});
+    document.getElementById("airtimePhone").value = "";
+    document.getElementById("airtimeAmount").value = "";
+    msg.style.color = "#059669";
+    msg.textContent = d.message || `Success! ${money(amount)} ${selectedAirtimeNetwork} airtime sent to ${phone}.`;
   }catch(e){
     msg.style.color = "#dc2626";
     msg.textContent = e.message;
