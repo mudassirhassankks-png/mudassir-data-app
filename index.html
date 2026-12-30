@@ -18,11 +18,12 @@ h1,h2{text-align:center;color:#0369a1}
 .btn{width:100%;padding:15px;border-radius:14px;background:#0ea5e9;color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
 .btn:disabled{opacity:.65;cursor:not-allowed}
 .link{text-align:center;margin-top:16px;color:#0284c7;font-weight:bold;cursor:pointer}
-.msg{text-align:center;margin-top:12px;color:#dc2626;font-size:14px;line-height:1.4}
+.msg{text-align:center;margin-top:12px;color:#dc2626;font-size:14px;line-height:1.4;font-weight:bold}
 .app{max-width:520px;margin:0 auto;padding-bottom:92px}
 .top{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;padding:24px 20px 34px;border-radius:0 0 28px 28px}
 .top small{opacity:.9}
 .top h2{color:#fff;text-align:left;margin-top:4px}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:10px;font-size:11px;margin-top:6px}
 .balance{background:#fff;margin:-22px 18px 0;padding:20px;border-radius:22px;box-shadow:0 8px 24px rgba(2,132,199,.18)}
 .balance p{color:#64748b;font-size:14px}
 .balance h2{text-align:left;font-size:32px;margin:6px 0}
@@ -40,14 +41,14 @@ h1,h2{text-align:center;color:#0369a1}
 .box{background:#fff;padding:20px;border-radius:20px;box-shadow:0 4px 14px rgba(2,132,199,.10)}
 .networks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
 .network{text-align:center;cursor:pointer}
-.network .circle{width:62px;height:62px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;border:3px solid transparent}
+.network .circle{width:62px;height:62px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;border:3px solid transparent;transition:transform .15s}
 .network.active .circle{border-color:#0ea5e9;transform:scale(1.06)}
 .mtn{background:#ffcc00;color:#000}
 .glo{background:#00a651;color:#fff}
 .airtel{background:#ed1c24;color:#fff}
 .mobile9{background:#006341;color:#fff}
 .network span{font-size:13px;font-weight:bold}
-.tx{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(2,132,199,.08)}
+.tx{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(2,132,199,.08)}
 .tx small{color:#64748b}
 .pending{color:#d97706;font-weight:bold}
 .success{color:#059669;font-weight:bold}
@@ -86,7 +87,11 @@ h1,h2{text-align:center;color:#0369a1}
 
 <div id="appPage" class="app hidden">
   <div id="homePage">
-    <div class="top"><small>Welcome back</small><h2 id="userName">User</h2></div>
+    <div class="top">
+      <small>Welcome back</small>
+      <h2 id="userName">User</h2>
+      <span class="badge">TEST MODE</span>
+    </div>
     <div class="balance">
       <p>Account Balance</p>
       <h2 id="balance">₦0.00</h2>
@@ -119,8 +124,12 @@ h1,h2{text-align:center;color:#0369a1}
       <b>Select Network</b>
       <div class="networks" id="dataNetworks"></div>
       <input id="dataPhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
-      <select id="dataPlan"><option value="1GB">1GB</option></select>
-      <p id="dataPrice" style="font-weight:bold;color:#0369a1"></p>
+      <select id="dataPlan" onchange="updateDataPrice()">
+        <option value="1GB">1GB</option>
+        <option value="2GB">2GB</option>
+        <option value="5GB">5GB</option>
+      </select>
+      <p id="dataPrice" style="font-weight:bold;color:#0369a1;margin:8px 0"></p>
       <button id="buyDataBtn" class="btn" onclick="buyData()">Buy Data</button>
       <p id="dataMsg" class="msg"></p>
     </div>
@@ -143,10 +152,10 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="box">
       <p>Current Balance</p>
       <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
-      <div class="notice">Fund your wallet securely via Paystack using Card, Bank Transfer, or USSD. Balance updates automatically after payment.</div>
+      <div class="notice"><b>Test Mode:</b> Shigar da adadin kuɗin da kake so don gwaji, zai ƙaru a balance ɗinka kai tsaye.</div>
       <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
       <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
-      <button class="btn" onclick="payWithPaystack()">Pay with Paystack</button>
+      <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet (Test Mode)</button>
       <p id="walletMsg" class="msg"></p>
     </div>
   </div>
@@ -162,7 +171,7 @@ h1,h2{text-align:center;color:#0369a1}
       <p><b>Name:</b> <span id="profileName"></span></p><br>
       <p><b>Email:</b> <span id="profileEmail"></span></p><br>
       <p><b>Phone:</b> <span id="profilePhone"></span></p>
-      <button class="btn" onclick="logout()">Logout</button>
+      <button class="btn" onclick="logout()" style="background:#dc2626">Logout</button>
     </div>
   </div>
 
@@ -177,7 +186,7 @@ h1,h2{text-align:center;color:#0369a1}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, collection, onSnapshot, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDMOLaDMWH_0vkgctYExP1d6feWfXPmsts",
@@ -188,8 +197,16 @@ const firebaseConfig = {
   appId: "1:707950306456:web:c74746a8358c6a724d1ced"
 };
 
+// Sanya true idan kana son gwaji (Test Mode), false idan zaka hada da Live Backend
+const TEST_MODE = true;
 const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
-const DATA_PRICES = { MTN: 500, Glo: 420, Airtel: 580, "9mobile": 590 };
+
+const DATA_PRICES = {
+  MTN: { "1GB": 500, "2GB": 950, "5GB": 2200 },
+  Glo: { "1GB": 420, "2GB": 800, "5GB": 1900 },
+  Airtel: { "1GB": 580, "2GB": 1100, "5GB": 2500 },
+  "9mobile": { "1GB": 590, "2GB": 1150, "5GB": 2600 }
+};
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -209,10 +226,14 @@ const networks = [
 ];
 
 function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
-function updateDataPrice(){
+
+window.updateDataPrice = function(){
+  const plan = document.getElementById("dataPlan").value || "1GB";
+  const price = DATA_PRICES[selectedDataNetwork][plan] || 0;
   document.getElementById("dataPrice").textContent =
-    selectedDataNetwork + " 1GB - " + money(DATA_PRICES[selectedDataNetwork]);
-}
+    selectedDataNetwork + " " + plan + " - " + money(price);
+};
+
 function renderNetworks(id, type){
   document.getElementById(id).innerHTML = networks.map(n => `
     <div class="network ${n.name==="MTN" ? "active" : ""}" onclick="selectNetwork('${type}','${n.name}',this)">
@@ -229,11 +250,14 @@ window.selectNetwork = function(type, name, el){
   if(type === "data"){ selectedDataNetwork = name; updateDataPrice(); }
   else selectedAirtimeNetwork = name;
 };
+
 window.showRegister = () => {
+  setMsg("");
   document.getElementById("loginForm").classList.add("hidden");
   document.getElementById("registerForm").classList.remove("hidden");
 };
 window.showLogin = () => {
+  setMsg("");
   document.getElementById("registerForm").classList.add("hidden");
   document.getElementById("loginForm").classList.remove("hidden");
 };
@@ -261,12 +285,16 @@ window.register = async function(){
     await setDoc(doc(db,"users",result.user.uid),{name, phone, email, balance:0, bonus:0, createdAt:serverTimestamp()});
   }catch(e){ setMsg(e.message); }
 };
+
 window.login = async function(){
-  try{ await signInWithEmailAndPassword(auth,
-    document.getElementById("loginEmail").value.trim(),
-    document.getElementById("loginPassword").value); }
-  catch(e){ setMsg("Email or password is not correct."); }
+  try{
+    await signInWithEmailAndPassword(auth,
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value);
+    setMsg("");
+  }catch(e){ setMsg("Email or password is not correct."); }
 };
+
 window.logout = () => signOut(auth);
 
 onAuthStateChanged(auth, async user => {
@@ -301,7 +329,8 @@ onAuthStateChanged(auth, async user => {
       const t = d.data();
       const st = String(t.status || "");
       const cls = st.includes("Success") ? "success" : (st.includes("Failed") ? "failed" : "pending");
-      return `<div class="tx"><div><b>${t.title}</b><br><small>${t.phone || ""}</small><br><small class="${cls}">${t.status}</small></div><b>${money(t.amount)}</b></div>`;
+      const sign = t.type === "credit" ? "+" : "-";
+      return `<div class="tx"><div><b>${t.title}</b><br><small>${t.phone || ""}</small><br><small class="${cls}">${t.status}</small></div><b class="${t.type==='credit'?'success':''}">${sign}${money(t.amount)}</b></div>`;
     }).join("");
   });
 });
@@ -320,6 +349,7 @@ async function callBackend(path, body){
 
 window.payWithPaystack = async function(){
   const msg = document.getElementById("walletMsg");
+  const btn = document.getElementById("fundBtn");
   const amount = Number(document.getElementById("fundAmount").value);
   if(!currentUser) return;
   if(!amount || amount < 100){
@@ -327,47 +357,134 @@ window.payWithPaystack = async function(){
     msg.textContent = "Please enter at least ₦100.";
     return;
   }
+  btn.disabled = true;
   msg.style.color = "#0369a1";
-  msg.textContent = "Please wait, opening Paystack...";
+  msg.textContent = "Please wait...";
+
   try{
-    const d = await callBackend("/api/fund", {amount});
-    window.location.href = d.url;
+    if(TEST_MODE){
+      const userRef = doc(db, "users", currentUser.uid);
+      await updateDoc(userRef, { balance: increment(amount) });
+      await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
+        title: "Wallet Funding (Test Mode)",
+        phone: userData?.phone || "",
+        amount: amount,
+        type: "credit",
+        status: "Success",
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("fundAmount").value = "";
+      msg.style.color = "#059669";
+      msg.textContent = money(amount) + " added to your wallet!";
+    } else {
+      msg.textContent = "Opening Paystack...";
+      const d = await callBackend("/api/fund", {amount});
+      window.location.href = d.url;
+    }
   }catch(e){
     msg.style.color = "#dc2626";
     msg.textContent = e.message;
+  }finally{
+    btn.disabled = false;
   }
 };
 
 window.buyData = async function(){
-  if(isOrdering) return;
+  if(isOrdering || !currentUser) return;
   const msg = document.getElementById("dataMsg");
   const btn = document.getElementById("buyDataBtn");
   const phone = cleanPhone(document.getElementById("dataPhone").value);
-  const price = DATA_PRICES[selectedDataNetwork];
+  const plan = document.getElementById("dataPlan").value || "1GB";
+  const price = DATA_PRICES[selectedDataNetwork][plan];
+
   msg.style.color = "#dc2626";
-  if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct phone number.";
+  if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
   if((userData?.balance || 0) < price) return msg.textContent = "Insufficient balance. Fund your wallet first.";
+
   isOrdering = true;
   btn.disabled = true;
+  btn.textContent = "Processing...";
   msg.style.color = "#0369a1";
   msg.textContent = "Processing, please wait...";
+
   try{
-    const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, phone});
-    msg.style.color = "#059669";
-    msg.textContent = d.message || "Data delivered successfully!";
+    if(TEST_MODE){
+      // Rage balance a Firestore kai tsaye
+      const userRef = doc(db, "users", currentUser.uid);
+      await updateDoc(userRef, { balance: increment(-price) });
+      // Rubuta transaction
+      await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
+        title: `${selectedDataNetwork} ${plan} Data`,
+        phone: phone,
+        amount: price,
+        type: "debit",
+        status: "Success",
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("dataPhone").value = "";
+      msg.style.color = "#059669";
+      msg.textContent = `Success! ${selectedDataNetwork} ${plan} sent to ${phone}.`;
+    } else {
+      const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone});
+      msg.style.color = "#059669";
+      msg.textContent = d.message || "Data delivered successfully!";
+    }
   }catch(e){
     msg.style.color = "#dc2626";
     msg.textContent = e.message;
   }finally{
     isOrdering = false;
     btn.disabled = false;
+    btn.textContent = "Buy Data";
   }
 };
 
-window.buyAirtime = function(){
+window.buyAirtime = async function(){
+  if(isOrdering || !currentUser) return;
   const msg = document.getElementById("airtimeMsg");
-  msg.style.color = "#d97706";
-  msg.textContent = "Airtime will be connected soon.";
+  const btn = document.getElementById("buyAirtimeBtn");
+  const phone = cleanPhone(document.getElementById("airtimePhone").value);
+  const amount = Number(document.getElementById("airtimeAmount").value);
+
+  msg.style.color = "#dc2626";
+  if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
+  if(!amount || amount < 50) return msg.textContent = "Minimum airtime amount is ₦50.";
+  if((userData?.balance || 0) < amount) return msg.textContent = "Insufficient balance. Fund your wallet first.";
+
+  isOrdering = true;
+  btn.disabled = true;
+  btn.textContent = "Processing...";
+  msg.style.color = "#0369a1";
+  msg.textContent = "Processing, please wait...";
+
+  try{
+    if(TEST_MODE){
+      const userRef = doc(db, "users", currentUser.uid);
+      await updateDoc(userRef, { balance: increment(-amount) });
+      await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
+        title: `${selectedAirtimeNetwork} Airtime`,
+        phone: phone,
+        amount: amount,
+        type: "debit",
+        status: "Success",
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("airtimePhone").value = "";
+      document.getElementById("airtimeAmount").value = "";
+      msg.style.color = "#059669";
+      msg.textContent = `Success! ${money(amount)} ${selectedAirtimeNetwork} airtime sent to ${phone}.`;
+    } else {
+      msg.style.color = "#d97706";
+      msg.textContent = "Airtime live API will be connected soon.";
+    }
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{
+    isOrdering = false;
+    btn.disabled = false;
+    btn.textContent = "Buy Airtime";
+  }
 };
 </script>
 </body>
