@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mudassir Data App</title>
+<title>Mai Sudan Data App</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#eaf7ff;color:#123}
@@ -64,7 +64,7 @@ h1,h2{text-align:center;color:#0369a1}
 <div id="authPage" class="auth">
   <div class="card">
     <div class="logo">M</div>
-    <h1>Mudassir Data App</h1>
+    <h1>Mai Sudan Data App</h1>
     <p class="sub">Cheap Data, Airtime and Bills Payment</p>
     <div id="loginForm">
       <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
@@ -150,7 +150,7 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="box">
       <p>Current Balance</p>
       <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
-      <div class="notice">Za a kai ka shafin Paystack don biyan kudi cikin aminci. Bayan biya, balance dinka zai karu.</div>
+      <div class="notice">You will be taken to Paystack to pay securely. After payment, your balance will increase.</div>
       <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
       <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
       <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet</button>
@@ -341,7 +341,7 @@ async function callBackend(path, body){
       body: JSON.stringify(body)
     });
   }catch(e){
-    throw new Error("Ba a samu backend ba. Ka jira minti daya sannan ka sake gwadawa.");
+    throw new Error("Could not reach the server. Please wait one minute and try again.");
   }
   const d = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error(d.error || d.message || "Server error");
@@ -364,7 +364,7 @@ window.payWithPaystack = async function(){
   try{
     const d = await callBackend("/api/fund", {amount});
     const url = d.url || d.authorization_url || d.data?.authorization_url;
-    if(!url) throw new Error("Paystack link bai zo ba daga backend.");
+    if(!url) throw new Error("Paystack link was not returned by the server.");
     window.location.href = url;
   }catch(e){
     msg.style.color = "#dc2626";
