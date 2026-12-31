@@ -5,343 +5,559 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mai Sudan Data App</title>
 <style>
-:root{
-  --bg:#f4f7fb;
-  --surface:#ffffff;
-  --surface-soft:#f0f6ff;
-  --ink:#0f172a;
-  --muted:#64748b;
-  --primary:#0284c7;
-  --primary-dark:#0369a1;
-  --accent:#06b6d4;
-  --border:#e2e8f0;
-  --ring:rgba(2,132,199,.18);
-  --success:#059669;
-  --danger:#dc2626;
-  --warn:#d97706;
-  --shadow-sm:0 4px 14px rgba(15,23,42,.05);
-  --shadow-md:0 12px 30px rgba(15,23,42,.08);
-  --shadow-lg:0 24px 60px rgba(2,132,199,.22);
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{
-  background:
-    radial-gradient(circle at 12% 0%,rgba(56,189,248,.16),transparent 42%),
-    radial-gradient(circle at 90% 8%,rgba(14,165,233,.12),transparent 38%),
-    var(--bg);
-  color:var(--ink);
-  min-height:100vh;
-  line-height:1.45;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eaf7ff;color:#123}
 .hidden{display:none!important}
-button{cursor:pointer;border:none;transition:transform .16s ease,box-shadow .2s ease,background .2s ease,opacity .2s ease}
-button:active:not(:disabled){transform:scale(.97)}
-
-input,select{
-  width:100%;
-  padding:14px 16px;
-  margin:8px 0;
-  border:1.5px solid var(--border);
-  border-radius:14px;
-  font-size:15.5px;
-  color:var(--ink);
-  background:#f8fafc;
-  outline:none;
-  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
-}
-input::placeholder{color:#94a3b8}
-input:focus,select:focus{
-  background:#fff;
-  border-color:var(--primary);
-  box-shadow:0 0 0 4px var(--ring);
-}
-
-.auth{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:22px;
-  background:
-    radial-gradient(circle at 20% 15%,rgba(125,211,252,.35),transparent 45%),
-    radial-gradient(circle at 85% 85%,rgba(14,165,233,.35),transparent 45%),
-    linear-gradient(155deg,#0f172a 0%,#0369a1 52%,#0284c7 100%);
-}
-.card{
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(16px);
-  width:100%;
-  max-width:420px;
-  padding:32px 26px;
-  border-radius:28px;
-  box-shadow:var(--shadow-lg);
-  border:1px solid rgba(255,255,255,.7);
-}
-.logo{
-  width:78px;height:78px;
-  margin:0 auto 16px;
-  border-radius:24px;
-  background:linear-gradient(135deg,#0284c7,#38bdf8);
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:34px;font-weight:800;
-  box-shadow:0 12px 24px rgba(2,132,199,.32);
-  letter-spacing:-1px;
-}
-h1,h2{text-align:center;color:var(--ink);letter-spacing:-.02em}
-h1{font-size:24px;font-weight:800}
-h2{font-size:21px;font-weight:700}
-h3{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.sub{text-align:center;color:var(--muted);font-size:14px;margin:7px 0 20px}
-
-.btn{
-  width:100%;
-  padding:15px 18px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#0284c7,#0ea5e9);
-  color:#fff;
-  font-size:16px;
-  font-weight:700;
-  margin-top:10px;
-  box-shadow:0 10px 22px rgba(2,132,199,.26);
-}
-.btn:hover:not(:disabled){
-  background:linear-gradient(135deg,#0369a1,#0284c7);
-  box-shadow:0 12px 26px rgba(2,132,199,.34);
-}
-.btn:disabled{opacity:.6;cursor:not-allowed;box-shadow:none}
-.link{
-  text-align:center;
-  margin-top:15px;
-  color:var(--primary-dark);
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
-}
-.link:hover{text-decoration:underline}
-.msg{
-  text-align:center;
-  margin-top:12px;
-  color:var(--danger);
-  font-size:13.5px;
-  line-height:1.45;
-  font-weight:600;
-}
-
-.app{max-width:520px;margin:0 auto;padding-bottom:104px;min-height:100vh}
-.top{
-  background:
-    radial-gradient(circle at 90% 10%,rgba(125,211,252,.35),transparent 50%),
-    linear-gradient(145deg,#0f172a 0%,#0369a1 58%,#0284c7 100%);
-  color:#fff;
-  padding:28px 22px 46px;
-  border-radius:0 0 32px 32px;
-  box-shadow:0 12px 30px rgba(3,105,161,.2);
-}
-.top small{
-  display:inline-block;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  opacity:.85;
-  background:rgba(255,255,255,.14);
-  padding:4px 10px;
-  border-radius:999px;
-}
-.top h2{color:#fff;text-align:left;margin-top:8px;font-size:25px;font-weight:800}
-
-.balance{
-  background:var(--surface);
-  margin:-28px 18px 0;
-  padding:22px;
-  border-radius:24px;
-  box-shadow:var(--shadow-md);
-  border:1px solid rgba(226,232,240,.85);
-}
-.balance p{color:var(--muted);font-size:13px;font-weight:500}
-.balance h2{
-  text-align:left;
-  font-size:33px;
-  font-weight:800;
-  color:var(--ink);
-  margin:4px 0 8px;
-  letter-spacing:-.03em;
-}
+button{cursor:pointer;border:none}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #bfe6ff;border-radius:12px;font-size:16px;background:#fff}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#38bdf8,#0284c7)}
+.card{background:#fff;width:100%;max-width:420px;padding:28px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.logo{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;background:#e0f2fe;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold}
+h1,h2{text-align:center;color:#0369a1}
+.sub{text-align:center;color:#64748b;margin:8px 0 18px}
+.btn{width:100%;padding:15px;border-radius:14px;background:#0ea5e9;color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.link{text-align:center;margin-top:16px;color:#0284c7;font-weight:bold;cursor:pointer}
+.msg{text-align:center;margin-top:12px;color:#dc2626;font-size:14px;line-height:1.4;font-weight:bold}
+.app{max-width:520px;margin:0 auto;padding-bottom:92px}
+.top{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;padding:24px 20px 34px;border-radius:0 0 28px 28px}
+.top small{opacity:.9}
+.top h2{color:#fff;text-align:left;margin-top:4px}
+.balance{background:#fff;margin:-22px 18px 0;padding:20px;border-radius:22px;box-shadow:0 8px 24px rgba(2,132,199,.18)}
+.balance p{color:#64748b;font-size:14px}
+.balance h2{text-align:left;font-size:32px;margin:6px 0}
 .row{display:flex;gap:12px}
 .row>*{flex:1}
-.smallBtn{
-  padding:13px 14px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#0284c7,#0ea5e9);
-  color:#fff;
-  font-weight:700;
-  font-size:14px;
-  width:100%;
-  box-shadow:0 8px 18px rgba(2,132,199,.24);
-}
-.smallBtn:hover{background:linear-gradient(135deg,#0369a1,#0284c7)}
-.lightBtn{
-  padding:13px 14px;
-  border-radius:14px;
-  background:var(--surface-soft);
-  color:var(--primary-dark);
-  font-weight:700;
-  font-size:14px;
-  width:100%;
-  border:1px solid #bae6fd;
-}
-.lightBtn:hover{background:#e0f2fe}
-
-.section{padding:24px 18px 0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.service{
-  background:var(--surface);
-  border:1px solid rgba(226,232,240,.9);
-  border-radius:20px;
-  padding:16px 6px;
-  text-align:center;
-  box-shadow:var(--shadow-sm);
-  cursor:pointer;
-  transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease;
-}
-.service:hover{
-  transform:translateY(-3px);
-  box-shadow:var(--shadow-md);
-  border-color:#bae6fd;
-}
-.service .ic{
-  width:44px;height:44px;
-  margin:0 auto 9px;
-  border-radius:14px;
-  background:var(--surface-soft);
-  display:flex;align-items:center;justify-content:center;
-  font-size:22px;
-}
-.service span{font-size:12px;font-weight:700;color:#334155;display:block}
-
-.page{padding:24px 18px}
-.page h2{text-align:left;margin-bottom:16px;font-size:22px;font-weight:800}
-.box{
-  background:var(--surface);
-  padding:20px;
-  border-radius:22px;
-  box-shadow:var(--shadow-sm);
-  border:1px solid rgba(226,232,240,.9);
-  margin-bottom:16px;
-}
-
-.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
-.network{
-  text-align:center;
-  cursor:pointer;
-  padding:10px 4px;
-  border-radius:18px;
-  border:1.5px solid transparent;
-  transition:background .2s ease,border-color .2s ease;
-}
-.network .circle{
-  width:56px;height:56px;
-  margin:0 auto 7px;
-  border-radius:18px;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:13px;
-  box-shadow:0 6px 14px rgba(15,23,42,.12);
-  transition:transform .18s ease,box-shadow .2s ease;
-}
-.network.active{
-  background:#f0f9ff;
-  border-color:#7dd3fc;
-}
-.network.active .circle{
-  transform:translateY(-2px) scale(1.04);
-  box-shadow:0 10px 20px rgba(2,132,199,.22);
-}
-.mtn{background:#ffcc00;color:#0f172a}
+.smallBtn{padding:13px;border-radius:13px;background:#0ea5e9;color:#fff;font-weight:bold;width:100%}
+.lightBtn{padding:13px;border-radius:13px;background:#e0f2fe;color:#0369a1;font-weight:bold;width:100%}
+.section{padding:22px 18px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.service{background:#fff;border-radius:18px;padding:16px 6px;text-align:center;box-shadow:0 4px 14px rgba(2,132,199,.10);cursor:pointer}
+.service .ic{font-size:26px;margin-bottom:8px}
+.service span{font-size:12.5px;font-weight:bold;color:#334155}
+.page{padding:22px 18px}
+.page h2{text-align:left;margin-bottom:16px}
+.box{background:#fff;padding:20px;border-radius:20px;box-shadow:0 4px 14px rgba(2,132,199,.10);margin-bottom:16px}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.network{text-align:center;cursor:pointer}
+.network .circle{width:62px;height:62px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;border:3px solid transparent;transition:transform .15s}
+.network.active .circle{border-color:#0ea5e9;transform:scale(1.06)}
+.mtn{background:#ffcc00;color:#000}
 .glo{background:#00a651;color:#fff}
 .airtel{background:#ed1c24;color:#fff}
 .mobile9{background:#006341;color:#fff}
-.network span{font-size:12.5px;font-weight:700;color:#334155}
-
-.tx{
-  background:var(--surface);
-  padding:16px 18px;
-  border-radius:18px;
-  margin-bottom:12px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  box-shadow:var(--shadow-sm);
-  border:1px solid rgba(226,232,240,.85);
-}
-.tx b{font-size:14.5px;color:var(--ink)}
-.tx small{color:var(--muted);font-size:12.5px}
-.pending{color:var(--warn);font-weight:700}
-.success{color:var(--success);font-weight:700}
-.failed{color:var(--danger);font-weight:700}
-
-.bottom{
-  position:fixed;
-  left:50%;
-  transform:translateX(-50%);
-  bottom:14px;
-  width:calc(100% - 28px);
-  max-width:492px;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(16px);
-  border:1px solid rgba(226,232,240,.9);
-  border-radius:24px;
-  display:flex;
-  justify-content:space-around;
-  padding:10px 8px 12px;
-  box-shadow:0 14px 34px rgba(15,23,42,.14);
-  z-index:50;
-}
-.bottom div{
-  text-align:center;
-  font-size:11.5px;
-  font-weight:600;
-  color:var(--muted);
-  cursor:pointer;
-  padding:4px 12px;
-  border-radius:16px;
-  transition:color .2s ease,background .2s ease;
-}
-.bottom .active{
-  color:var(--primary-dark);
-  background:#e0f2fe;
-  font-weight:700;
-}
-.bottom b{display:block;font-size:20px;margin-bottom:2px;line-height:1}
-
-.notice{
-  background:linear-gradient(135deg,#eff6ff,#e0f2fe);
-  border:1px solid #bae6fd;
-  color:#075985;
-  padding:15px 16px;
-  border-radius:16px;
-  line-height:1.55;
-  margin-bottom:14px;
-  font-size:13.5px;
-  font-weight:500;
-}
-.stat{
-  background:var(--surface-soft);
-  border:1px solid #dbeafe;
-  border-radius:18px;
-  padding:15px 16px;
-  margin-bottom:10px;
-}
-.stat p{color:var(--muted);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-.stat b{font-size:24px;font-weight:800;color:var(--primary-dark);display:block;margin-top:4px}
-.acctNum{
-  font-size:28px;
-  font-weight:800;
-  color:var(--primary-dark);
-  letter-spacing:1.5px;
-  margin:8px 0;
-  font-variant-numeric:tabular-nums;
-}
+.network span{font-size:13px;font-weight:bold}
+.tx{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(2,132,199,.08)}
+.tx small{color:#64748b}
+.pending{color:#d97706;font-weight:bold}
+.success{color:#059669;font-weight:bold}
+.failed{color:#dc2626;font-weight:bold}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:#fff;display:flex;justify-content:space-around;padding:12px 6px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.10)}
+.bottom div{text-align:center;font-size:12px;color:#64748b;cursor:pointer}
+.bottom .active{color:#0284c7;font-weight:bold}
+.bottom b{display:block;font-size:22px;margin-bottom:3px}
+.notice{background:#e0f2fe;color:#075985;padding:15px;border-radius:14px;line-height:1.5;margin-bottom:14px;font-size:14px}
+.stat{background:#f0f9ff;border-radius:14px;padding:14px;margin-bottom:10px}
+.stat p{color:#64748b;font-size:13px}
+.stat b{font-size:22px;color:#0369a1}
+.acctNum{font-size:28px;font-weight:bold;color:#0369a1;letter-spacing:1px;margin:6px 0}
 </style>
 </head>
+<body>
+
+<div id="authPage" class="auth">
+  <div class="card">
+    <div class="logo">M</div>
+    <h1>Mai Sudan Data App</h1>
+    <p class="sub">Cheap Data, Airtime and Bills Payment</p>
+    <div id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
+      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="btn" onclick="login()">Login</button>
+      <p class="link" onclick="forgotPassword()">Forgot Password?</p>
+      <p class="link" onclick="showRegister()">No account? Register</p>
+    </div>
+    <div id="registerForm" class="hidden">
+      <input id="regName" type="text" placeholder="Full name">
+      <input id="regPhone" type="tel" placeholder="Phone number">
+      <input id="regEmail" type="email" placeholder="Email address">
+      <input id="regPassword" type="password" placeholder="Create password">
+      <button class="btn" onclick="register()">Register</button>
+      <p class="link" onclick="showLogin()">Already have an account? Login</p>
+    </div>
+    <p id="authMsg" class="msg"></p>
+  </div>
+</div>
+
+<div id="appPage" class="app hidden">
+  <div id="homePage">
+    <div class="top">
+      <small>Welcome back</small>
+      <h2 id="userName">User</h2>
+    </div>
+    <div class="balance">
+      <p>Account Balance</p>
+      <h2 id="balance">₦0.00</h2>
+      <p>Referral Bonus: <b id="bonus">₦0.00</b></p>
+      <div class="row" style="margin-top:16px">
+        <button class="smallBtn" onclick="showPage('walletPage')">+ Fund Wallet</button>
+        <button class="lightBtn" onclick="showPage('dataPage')">Buy Data</button>
+      </div>
+    </div>
+    <div class="section">
+      <h3>Our Services</h3>
+      <div class="grid">
+        <div class="service" onclick="showPage('dataPage')"><div class="ic">📶</div><span>Data</span></div>
+        <div class="service" onclick="showPage('airtimePage')"><div class="ic">📱</div><span>Airtime</span></div>
+        <div class="service" onclick="comingSoon('Cable TV')"><div class="ic">📺</div><span>Cable</span></div>
+        <div class="service" onclick="comingSoon('Electricity')"><div class="ic">⚡</div><span>Electricity</span></div>
+        <div class="service" onclick="comingSoon('Data Card')"><div class="ic">💳</div><span>Data Card</span></div>
+        <div class="service" onclick="comingSoon('Bonus to Wallet')"><div class="ic">🎁</div><span>Bonus</span></div>
+        <div class="service" onclick="comingSoon('Airtime to Cash')"><div class="ic">💵</div><span>Airtime Cash</span></div>
+        <div class="service" onclick="comingSoon('Recharge Pin')"><div class="ic">🔢</div><span>Pin</span></div>
+        <div class="service" onclick="comingSoon('Edu Pin')"><div class="ic">🎓</div><span>Edu Pin</span></div>
+        <div class="service" onclick="comingSoon('My Referrals')"><div class="ic">👥</div><span>Referrals</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dataPage" class="page hidden">
+    <h2>Buy Data</h2>
+    <div class="box">
+      <b>Select Network</b>
+      <div class="networks" id="dataNetworks"></div>
+      <input id="dataPhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
+      <select id="dataPlan" onchange="updateDataPrice()"></select>
+      <p id="dataPrice" style="font-weight:bold;color:#0369a1;margin:8px 0"></p>
+      <input id="dataPin" type="password" inputmode="numeric" maxlength="4" placeholder="Transaction PIN (4 digits)">
+      <button id="buyDataBtn" class="btn" onclick="buyData()">Buy Data</button>
+      <p id="dataMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="airtimePage" class="page hidden">
+    <h2>Buy Airtime</h2>
+    <div class="box">
+      <b>Select Network</b>
+      <div class="networks" id="airtimeNetworks"></div>
+      <input id="airtimePhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
+      <input id="airtimeAmount" type="number" placeholder="Amount (min ₦50)" min="50">
+      <input id="airtimePin" type="password" inputmode="numeric" maxlength="4" placeholder="Transaction PIN (4 digits)">
+      <button id="buyAirtimeBtn" class="btn" onclick="buyAirtime()">Buy Airtime</button>
+      <p id="airtimeMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="walletPage" class="page hidden">
+    <h2>Fund Wallet</h2>
+    <div class="box">
+      <p>Current Balance</p>
+      <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
+      <div class="notice">Your permanent account number is coming soon. For now, fund your wallet with the Paystack button below. You can pay by bank transfer or card there.</div>
+      <div id="accountBox"></div>
+      <p id="accountMsg" class="msg"></p>
+    </div>
+    <div class="box">
+      <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
+      <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
+      <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet</button>
+      <p id="walletMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="transactionsPage" class="page hidden">
+    <h2>Transactions</h2>
+    <div id="txList"><p>No transactions yet.</p></div>
+  </div>
+
+  <div id="profilePage" class="page hidden">
+    <h2>Profile</h2>
+    <div class="box">
+      <p><b>Name:</b> <span id="profileName"></span></p><br>
+      <p><b>Email:</b> <span id="profileEmail"></span></p><br>
+      <p><b>Phone:</b> <span id="profilePhone"></span></p>
+    </div>
+    <div class="box">
+      <b>Transaction PIN</b>
+      <p id="pinStatus" style="color:#64748b;font-size:14px;margin:8px 0"></p>
+      <input id="currentPin" type="password" inputmode="numeric" maxlength="4" placeholder="Current PIN (if you have one)">
+      <input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN (4 digits)">
+      <button id="setPinBtn" class="btn" onclick="setPin()">Save PIN</button>
+      <p id="pinMsg" class="msg"></p>
+    </div>
+    <div class="box">
+      <button class="btn" onclick="showPage('adminPage')" style="background:#0369a1;margin-top:0">Admin Profit</button>
+      <button class="btn" onclick="logout()" style="background:#dc2626">Logout</button>
+    </div>
+  </div>
+
+  <div id="adminPage" class="page hidden">
+    <h2>Admin Profit</h2>
+    <div class="box">
+      <div class="notice">Admin only. Enter your PIN to see your profit.</div>
+      <input id="adminPin" type="password" inputmode="numeric" placeholder="Admin PIN">
+      <button id="adminBtn" class="btn" onclick="loadProfit()">View Profit</button>
+      <p id="adminMsg" class="msg"></p>
+      <div id="adminResult" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div id="nav-homePage" class="active" onclick="showPage('homePage')"><b>⌂</b>Home</div>
+    <div id="nav-transactionsPage" onclick="showPage('transactionsPage')"><b>⇄</b>Transactions</div>
+    <div id="nav-walletPage" onclick="showPage('walletPage')"><b>▣</b>Wallet</div>
+    <div id="nav-profilePage" onclick="showPage('profilePage')"><b>◉</b>Profile</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDMOLaDMWH_0vkgctYExP1d6feWfXPmsts",
+  authDomain: "mudassir-data-app.firebaseapp.com",
+  projectId: "mudassir-data-app",
+  storageBucket: "mudassir-data-app.firebasestorage.app",
+  messagingSenderId: "707950306456",
+  appId: "1:707950306456:web:c74746a8358c6a724d1ced"
+};
+
+const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
+
+// Must match PRICES in the backend exactly
+const DATA_PRICES = {
+  MTN:       { "100MB":120, "200MB":170, "500MB":320, "1GB":450, "2GB":850,  "5GB":2000 },
+  Glo:       { "100MB":100, "200MB":150, "500MB":250, "1GB":390, "2GB":750,  "5GB":1750 },
+  Airtel:    { "100MB":120, "200MB":180, "500MB":300, "1GB":520, "2GB":1040, "5GB":2600 },
+  "9mobile": { "100MB":120, "200MB":180, "500MB":310, "1GB":530, "2GB":1060, "5GB":2650 }
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let userData = null;
+let selectedDataNetwork = "MTN";
+let selectedAirtimeNetwork = "MTN";
+let isOrdering = false;
+
+const networks = [
+  {name:"MTN", cls:"mtn", label:"MTN"},
+  {name:"Glo", cls:"glo", label:"glo"},
+  {name:"Airtel", cls:"airtel", label:"airtel"},
+  {name:"9mobile", cls:"mobile9", label:"9mobile"}
+];
+
+function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
+
+function renderPlans(){
+  const plans = DATA_PRICES[selectedDataNetwork];
+  document.getElementById("dataPlan").innerHTML =
+    Object.keys(plans).map(p =>
+      `<option value="${p}">${p} - ${money(plans[p])}</option>`).join("");
+  updateDataPrice();
+}
+window.updateDataPrice = function(){
+  const plan = document.getElementById("dataPlan").value || "100MB";
+  const price = DATA_PRICES[selectedDataNetwork][plan] || 0;
+  document.getElementById("dataPrice").textContent =
+    selectedDataNetwork + " " + plan + " - " + money(price);
+};
+
+function renderNetworks(id, type){
+  document.getElementById(id).innerHTML = networks.map(n => `
+    <div class="network ${n.name==="MTN" ? "active" : ""}" onclick="selectNetwork('${type}','${n.name}',this)">
+      <div class="circle ${n.cls}">${n.label}</div><span>${n.name}</span>
+    </div>`).join("");
+}
+renderNetworks("dataNetworks","data");
+renderNetworks("airtimeNetworks","airtime");
+renderPlans();
+
+window.selectNetwork = function(type, name, el){
+  el.parentElement.querySelectorAll(".network").forEach(x => x.classList.remove("active"));
+  el.classList.add("active");
+  if(type === "data"){ selectedDataNetwork = name; renderPlans(); }
+  else selectedAirtimeNetwork = name;
+};
+
+window.showRegister = () => {
+  setMsg("");
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("registerForm").classList.remove("hidden");
+};
+window.showLogin = () => {
+  setMsg("");
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+};
+window.showPage = function(id){
+  ["homePage","dataPage","airtimePage","walletPage","transactionsPage","profilePage","adminPage"]
+    .forEach(p => document.getElementById(p).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".bottom div").forEach(x => x.classList.remove("active"));
+  const nav = document.getElementById("nav-" + id);
+  if(nav) nav.classList.add("active");
+  window.scrollTo(0,0);
+};
+window.comingSoon = name => alert(name + " will be connected soon.");
+function setMsg(text){ document.getElementById("authMsg").textContent = text; }
+function cleanPhone(p){ return String(p || "").replace(/\D/g, ""); }
+
+window.register = async function(){
+  const name = document.getElementById("regName").value.trim();
+  const phone = cleanPhone(document.getElementById("regPhone").value);
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  if(!name || phone.length < 10 || !email || password.length < 6) return setMsg("Fill all boxes properly (password >= 6 chars).");
+  try{
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+    await setDoc(doc(db,"users",result.user.uid),{name, phone, email, balance:0, bonus:0, createdAt:serverTimestamp()});
+  }catch(e){ setMsg(e.message); }
+};
+
+window.login = async function(){
+  try{
+    await signInWithEmailAndPassword(auth,
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value);
+    setMsg("");
+  }catch(e){ setMsg("Email or password is not correct."); }
+};
+
+window.forgotPassword = async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+  if(!email) return setMsg("Enter your email first, then tap Forgot Password.");
+  try{
+    await sendPasswordResetEmail(auth, email);
+    setMsg("Password reset link sent to your email. Check your inbox and spam.");
+  }catch(e){ setMsg("Could not send reset link. Check the email and try again."); }
+};
+
+window.logout = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if(!user){
+    document.getElementById("authPage").classList.remove("hidden");
+    document.getElementById("appPage").classList.add("hidden");
+    return;
+  }
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+  const userRef = doc(db,"users",user.uid);
+  const snap = await getDoc(userRef);
+  if(!snap.exists()){
+    await setDoc(userRef,{name:"User",phone:"",email:user.email,balance:0,bonus:0,createdAt:serverTimestamp()});
+  }
+  onSnapshot(userRef, s => {
+    userData = s.data() || {};
+    document.getElementById("userName").textContent = userData.name || "User";
+    document.getElementById("balance").textContent = money(userData.balance);
+    document.getElementById("walletBalance").textContent = money(userData.balance);
+    document.getElementById("bonus").textContent = money(userData.bonus);
+    document.getElementById("profileName").textContent = userData.name || "";
+    document.getElementById("profileEmail").textContent = userData.email || user.email;
+    document.getElementById("profilePhone").textContent = userData.phone || "";
+    document.getElementById("pinStatus").textContent = userData.hasPin
+      ? "You already have a PIN. Enter current PIN to change it."
+      : "You have no PIN yet. Create one before buying data or airtime.";
+    if(userData.virtualAccount) showAccount(userData.virtualAccount);
+  });
+  const txQuery = query(collection(db,"users",user.uid,"transactions"),orderBy("createdAt","desc"));
+  onSnapshot(txQuery, s => {
+    const list = document.getElementById("txList");
+    if(s.empty){ list.innerHTML = "<p>No transactions yet.</p>"; return; }
+    list.innerHTML = s.docs.map(d => {
+      const t = d.data();
+      const st = String(t.status || "");
+      const cls = st.includes("Success") ? "success" : (st.includes("Failed") ? "failed" : "pending");
+      const sign = t.type === "credit" ? "+" : "-";
+      return `<div class="tx"><div><b>${t.title}</b><br><small>${t.phone || ""}</small><br><small class="${cls}">${t.status}</small></div><b class="${t.type==='credit'?'success':''}">${sign}${money(t.amount)}</b></div>`;
+    }).join("");
+  });
+});
+
+async function callBackend(path, body){
+  const token = await currentUser.getIdToken();
+  let r;
+  try{
+    r = await fetch(BACKEND_URL + path, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Authorization":"Bearer " + token},
+      body: JSON.stringify(body)
+    });
+  }catch(e){
+    throw new Error("Could not reach the server. Please wait one minute and try again.");
+  }
+  const d = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(d.error || d.message || "Server error");
+  return d;
+}
+
+function showAccount(a){
+  document.getElementById("accountBox").innerHTML = `
+    <p style="color:#64748b;font-size:14px">${a.bankName}</p>
+    <p class="acctNum">${a.accountNumber}</p>
+    <p><b>${a.accountName}</b></p>
+    <button class="lightBtn" style="margin:12px 0" onclick="copyAccount('${a.accountNumber}')">Copy Account Number</button>`;
+}
+window.copyAccount = function(num){
+  if(navigator.clipboard) navigator.clipboard.writeText(num);
+  document.getElementById("accountMsg").style.color = "#059669";
+  document.getElementById("accountMsg").textContent = "Account number copied.";
+};
+
+window.setPin = async function(){
+  const msg = document.getElementById("pinMsg");
+  const btn = document.getElementById("setPinBtn");
+  const pin = document.getElementById("newPin").value.trim();
+  const currentPin = document.getElementById("currentPin").value.trim();
+  if(!/^\d{4}$/.test(pin)){
+    msg.style.color = "#dc2626";
+    msg.textContent = "New PIN must be 4 digits.";
+    return;
+  }
+  btn.disabled = true;
+  try{
+    const d = await callBackend("/api/set-pin", {pin, currentPin});
+    document.getElementById("newPin").value = "";
+    document.getElementById("currentPin").value = "";
+    msg.style.color = "#059669";
+    msg.textContent = d.message || "Transaction PIN saved.";
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{ btn.disabled = false; }
+};
+
+window.loadProfit = async function(){
+  const msg = document.getElementById("adminMsg");
+  const btn = document.getElementById("adminBtn");
+  const pin = document.getElementById("adminPin").value.trim();
+  if(!pin){ msg.textContent = "Enter your admin PIN."; return; }
+  btn.disabled = true;
+  msg.style.color = "#0369a1";
+  msg.textContent = "Loading, please wait...";
+  try{
+    const d = await callBackend("/api/admin/profit", {pin});
+    msg.textContent = "";
+    document.getElementById("adminResult").innerHTML = `
+      <div class="stat"><p>Profit Today</p><b>${money(d.todayProfit)}</b></div>
+      <div class="stat"><p>Total Profit</p><b>${money(d.totalProfit)}</b></div>
+      <div class="stat"><p>Total Sales (${d.salesCount} sales)</p><b>${money(d.totalSales)}</b></div>
+      <h3 style="margin:16px 0 10px">Recent Sales</h3>` +
+      (d.recent.length ? d.recent.map(s => `
+        <div class="tx"><div><b>${s.title}</b><br><small>${s.phone || ""}</small><br>
+        <small>Sold ${money(s.sellingPrice)} - Cost ${money(s.cost)}</small></div>
+        <b class="success">+${money(s.profit)}</b></div>`).join("")
+      : "<p>No sales yet.</p>");
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{ btn.disabled = false; }
+};
+
+window.payWithPaystack = async function(){
+  const msg = document.getElementById("walletMsg");
+  const btn = document.getElementById("fundBtn");
+  const amount = Number(document.getElementById("fundAmount").value);
+  if(!currentUser) return;
+  if(!amount || amount < 100){
+    msg.style.color = "#dc2626";
+    msg.textContent = "Please enter at least ₦100.";
+    return;
+  }
+  btn.disabled = true;
+  msg.style.color = "#0369a1";
+  msg.textContent = "Opening Paystack, please wait...";
+  try{
+    const d = await callBackend("/api/fund", {amount});
+    const url = d.url || d.authorization_url || d.data?.authorization_url;
+    if(!url) throw new Error("Paystack link was not returned by the server.");
+    window.location.href = url;
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+    btn.disabled = false;
+  }
+};
+
+window.buyData = async function(){
+  if(isOrdering || !currentUser) return;
+  const msg = document.getElementById("dataMsg");
+  const btn = document.getElementById("buyDataBtn");
+  const phone = cleanPhone(document.getElementById("dataPhone").value);
+  const plan = document.getElementById("dataPlan").value || "100MB";
+  const pin = document.getElementById("dataPin").value.trim();
+  const price = DATA_PRICES[selectedDataNetwork][plan];
+
+  msg.style.color = "#dc2626";
+  if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
+  if(!/^\d{4}$/.test(pin)) return msg.textContent = "Enter your 4-digit transaction PIN. Set it in Profile first.";
+  if((userData?.balance || 0) < price) return msg.textContent = "Insufficient balance. Fund your wallet first.";
+
+  isOrdering = true;
+  btn.disabled = true;
+  btn.textContent = "Processing...";
+  msg.style.color = "#0369a1";
+  msg.textContent = "Processing, please wait...";
+
+  try{
+    const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone, pin});
+    document.getElementById("dataPhone").value = "";
+    document.getElementById("dataPin").value = "";
+    msg.style.color = "#059669";
+    msg.textContent = d.message || `Success! ${selectedDataNetwork} ${plan} sent to ${phone}.`;
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{
+    isOrdering = false;
+    btn.disabled = false;
+    btn.textContent = "Buy Data";
+  }
+};
+
+window.buyAirtime = async function(){
+  if(isOrdering || !currentUser) return;
+  const msg = document.getElementById("airtimeMsg");
+  const btn = document.getElementById("buyAirtimeBtn");
+  const phone = cleanPhone(document.getElementById("airtimePhone").value);
+  const amount = Number(document.getElementById("airtimeAmount").value);
+  const pin = document.getElementById("airtimePin").value.trim();
+
+  msg.style.color = "#dc2626";
+  if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
+  if(!amount || amount < 50) return msg.textContent = "Minimum airtime amount is ₦50.";
+  if(!/^\d{4}$/.test(pin)) return msg.textContent = "Enter your 4-digit transaction PIN. Set it in Profile first.";
+  if((userData?.balance || 0) < amount) return msg.textContent = "Insufficient balance. Fund your wallet first.";
+
+  isOrdering = true;
+  btn.disabled = true;
+  btn.textContent = "Processing...";
+  msg.style.color = "#0369a1";
+  msg.textContent = "Processing, please wait...";
+
+  try{
+    const d = await callBackend("/api/buy-airtime", {network: selectedAirtimeNetwork, amount, phone, pin});
+    document.getElementById("airtimePhone").value = "";
+    document.getElementById("airtimeAmount").value = "";
+    document.getElementById("airtimePin").value = "";
+    msg.style.color = "#059669";
+    msg.textContent = d.message || `Success! ${money(amount)} ${selectedAirtimeNetwork} airtime sent to ${phone}.`;
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{
+    isOrdering = false;
+    btn.disabled = false;
+    btn.textContent = "Buy Airtime";
+  }
+};
+</script>
+</body>
+</html>
