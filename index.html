@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mai Sudan Data App</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#0284c7">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#eaf7ff;color:#123}
@@ -103,6 +107,9 @@ h1,h2{text-align:center;color:#0369a1}
         <button class="smallBtn" onclick="showPage('walletPage')">+ Fund Wallet</button>
         <button class="lightBtn" onclick="showPage('dataPage')">Buy Data</button>
       </div>
+    </div>
+    <div class="section">
+      <button id="installBtn" class="btn hidden" onclick="installApp()" style="margin-top:0">📲 Install App</button>
     </div>
     <div class="section">
       <h3>Our Services</h3>
@@ -228,10 +235,10 @@ const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
 // Must match PRICES in the backend exactly
 const DATA_PRICES = {
-  MTN:       { "100MB":120, "200MB":170, "500MB":320, "1GB":450, "2GB":850,  "5GB":2000 },
-  Glo:       { "100MB":100, "200MB":150, "500MB":250, "1GB":390, "2GB":750,  "5GB":1750 },
-  Airtel:    { "100MB":120, "200MB":180, "500MB":300, "1GB":520, "2GB":1040, "5GB":2600 },
-  "9mobile": { "100MB":120, "200MB":180, "500MB":310, "1GB":530, "2GB":1060, "5GB":2650 }
+  MTN:       { "100MB":120, "200MB":170, "500MB":320, "1GB":450, "2GB":850,  "5GB":2000, "10GB":3900, "20GB":7600 },
+  Glo:       { "100MB":100, "200MB":150, "500MB":250, "1GB":390, "2GB":750,  "5GB":1750, "10GB":3400, "20GB":6600 },
+  Airtel:    { "100MB":120, "200MB":180, "500MB":300, "1GB":520, "2GB":1040, "5GB":2600, "10GB":5200, "20GB":10200 },
+  "9mobile": { "100MB":120, "200MB":180, "500MB":310, "1GB":530, "2GB":1060, "5GB":2650, "10GB":5300, "20GB":10400 }
 };
 
 const app = initializeApp(firebaseConfig);
@@ -557,6 +564,22 @@ window.buyAirtime = async function(){
     btn.disabled = false;
     btn.textContent = "Buy Airtime";
   }
+};
+
+// Install app (PWA)
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  document.getElementById("installBtn").classList.remove("hidden");
+});
+window.installApp = async function(){
+  if(!installPrompt) return alert("Open Chrome menu and tap Install app.");
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  document.getElementById("installBtn").classList.add("hidden");
 };
 </script>
 </body>
