@@ -57,6 +57,9 @@ h1,h2{text-align:center;color:#0369a1}
 .bottom .active{color:#0284c7;font-weight:bold}
 .bottom b{display:block;font-size:22px;margin-bottom:3px}
 .notice{background:#e0f2fe;color:#075985;padding:15px;border-radius:14px;line-height:1.5;margin-bottom:14px;font-size:14px}
+.stat{background:#f0f9ff;border-radius:14px;padding:14px;margin-bottom:10px}
+.stat p{color:#64748b;font-size:13px}
+.stat b{font-size:22px;color:#0369a1}
 </style>
 </head>
 <body>
@@ -70,6 +73,7 @@ h1,h2{text-align:center;color:#0369a1}
       <input id="loginEmail" type="email" placeholder="Email address" autocomplete="email">
       <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
       <button class="btn" onclick="login()">Login</button>
+      <p class="link" onclick="forgotPassword()">Forgot Password?</p>
       <p class="link" onclick="showRegister()">No account? Register</p>
     </div>
     <div id="registerForm" class="hidden">
@@ -122,11 +126,7 @@ h1,h2{text-align:center;color:#0369a1}
       <b>Select Network</b>
       <div class="networks" id="dataNetworks"></div>
       <input id="dataPhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
-      <select id="dataPlan" onchange="updateDataPrice()">
-        <option value="1GB">1GB</option>
-        <option value="2GB">2GB</option>
-        <option value="5GB">5GB</option>
-      </select>
+      <select id="dataPlan" onchange="updateDataPrice()"></select>
       <p id="dataPrice" style="font-weight:bold;color:#0369a1;margin:8px 0"></p>
       <button id="buyDataBtn" class="btn" onclick="buyData()">Buy Data</button>
       <p id="dataMsg" class="msg"></p>
@@ -169,7 +169,19 @@ h1,h2{text-align:center;color:#0369a1}
       <p><b>Name:</b> <span id="profileName"></span></p><br>
       <p><b>Email:</b> <span id="profileEmail"></span></p><br>
       <p><b>Phone:</b> <span id="profilePhone"></span></p>
+      <button class="btn" onclick="showPage('adminPage')" style="background:#0369a1">Admin Profit</button>
       <button class="btn" onclick="logout()" style="background:#dc2626">Logout</button>
+    </div>
+  </div>
+
+  <div id="adminPage" class="page hidden">
+    <h2>Admin Profit</h2>
+    <div class="box">
+      <div class="notice">Admin only. Enter your PIN to see your profit.</div>
+      <input id="adminPin" type="password" inputmode="numeric" placeholder="Admin PIN">
+      <button id="adminBtn" class="btn" onclick="loadProfit()">View Profit</button>
+      <p id="adminMsg" class="msg"></p>
+      <div id="adminResult" style="margin-top:16px"></div>
     </div>
   </div>
 
@@ -183,7 +195,7 @@ h1,h2{text-align:center;color:#0369a1}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -197,11 +209,12 @@ const firebaseConfig = {
 
 const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
+// Must match PRICES in the backend exactly
 const DATA_PRICES = {
-  MTN: { "1GB": 500, "2GB": 950, "5GB": 2200 },
-  Glo: { "1GB": 420, "2GB": 800, "5GB": 1900 },
-  Airtel: { "1GB": 580, "2GB": 1100, "5GB": 2500 },
-  "9mobile": { "1GB": 590, "2GB": 1150, "5GB": 2600 }
+  MTN:       { "100MB":150, "200MB":200, "500MB":350, "1GB":500, "2GB":950,  "5GB":2200 },
+  Glo:       { "100MB":120, "200MB":180, "500MB":300, "1GB":420, "2GB":800,  "5GB":1900 },
+  Airtel:    { "100MB":150, "200MB":220, "500MB":380, "1GB":580, "2GB":1100, "5GB":2500 },
+  "9mobile": { "100MB":150, "200MB":220, "500MB":390, "1GB":590, "2GB":1150, "5GB":2600 }
 };
 
 const app = initializeApp(firebaseConfig);
@@ -223,8 +236,15 @@ const networks = [
 
 function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
 
+function renderPlans(){
+  const plans = DATA_PRICES[selectedDataNetwork];
+  document.getElementById("dataPlan").innerHTML =
+    Object.keys(plans).map(p =>
+      `<option value="${p}">${p} - ${money(plans[p])}</option>`).join("");
+  updateDataPrice();
+}
 window.updateDataPrice = function(){
-  const plan = document.getElementById("dataPlan").value || "1GB";
+  const plan = document.getElementById("dataPlan").value || "100MB";
   const price = DATA_PRICES[selectedDataNetwork][plan] || 0;
   document.getElementById("dataPrice").textContent =
     selectedDataNetwork + " " + plan + " - " + money(price);
@@ -238,12 +258,12 @@ function renderNetworks(id, type){
 }
 renderNetworks("dataNetworks","data");
 renderNetworks("airtimeNetworks","airtime");
-updateDataPrice();
+renderPlans();
 
 window.selectNetwork = function(type, name, el){
   el.parentElement.querySelectorAll(".network").forEach(x => x.classList.remove("active"));
   el.classList.add("active");
-  if(type === "data"){ selectedDataNetwork = name; updateDataPrice(); }
+  if(type === "data"){ selectedDataNetwork = name; renderPlans(); }
   else selectedAirtimeNetwork = name;
 };
 
@@ -258,7 +278,7 @@ window.showLogin = () => {
   document.getElementById("loginForm").classList.remove("hidden");
 };
 window.showPage = function(id){
-  ["homePage","dataPage","airtimePage","walletPage","transactionsPage","profilePage"]
+  ["homePage","dataPage","airtimePage","walletPage","transactionsPage","profilePage","adminPage"]
     .forEach(p => document.getElementById(p).classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
   document.querySelectorAll(".bottom div").forEach(x => x.classList.remove("active"));
@@ -289,6 +309,15 @@ window.login = async function(){
       document.getElementById("loginPassword").value);
     setMsg("");
   }catch(e){ setMsg("Email or password is not correct."); }
+};
+
+window.forgotPassword = async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+  if(!email) return setMsg("Enter your email first, then tap Forgot Password.");
+  try{
+    await sendPasswordResetEmail(auth, email);
+    setMsg("Password reset link sent to your email. Check your inbox and spam.");
+  }catch(e){ setMsg("Could not send reset link. Check the email and try again."); }
 };
 
 window.logout = () => signOut(auth);
@@ -348,6 +377,33 @@ async function callBackend(path, body){
   return d;
 }
 
+window.loadProfit = async function(){
+  const msg = document.getElementById("adminMsg");
+  const btn = document.getElementById("adminBtn");
+  const pin = document.getElementById("adminPin").value.trim();
+  if(!pin){ msg.textContent = "Enter your admin PIN."; return; }
+  btn.disabled = true;
+  msg.style.color = "#0369a1";
+  msg.textContent = "Loading, please wait...";
+  try{
+    const d = await callBackend("/api/admin/profit", {pin});
+    msg.textContent = "";
+    document.getElementById("adminResult").innerHTML = `
+      <div class="stat"><p>Profit Today</p><b>${money(d.todayProfit)}</b></div>
+      <div class="stat"><p>Total Profit</p><b>${money(d.totalProfit)}</b></div>
+      <div class="stat"><p>Total Sales (${d.salesCount} sales)</p><b>${money(d.totalSales)}</b></div>
+      <h3 style="margin:16px 0 10px">Recent Sales</h3>` +
+      (d.recent.length ? d.recent.map(s => `
+        <div class="tx"><div><b>${s.title}</b><br><small>${s.phone || ""}</small><br>
+        <small>Sold ${money(s.sellingPrice)} - Cost ${money(s.cost)}</small></div>
+        <b class="success">+${money(s.profit)}</b></div>`).join("")
+      : "<p>No sales yet.</p>");
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{ btn.disabled = false; }
+};
+
 window.payWithPaystack = async function(){
   const msg = document.getElementById("walletMsg");
   const btn = document.getElementById("fundBtn");
@@ -378,7 +434,7 @@ window.buyData = async function(){
   const msg = document.getElementById("dataMsg");
   const btn = document.getElementById("buyDataBtn");
   const phone = cleanPhone(document.getElementById("dataPhone").value);
-  const plan = document.getElementById("dataPlan").value || "1GB";
+  const plan = document.getElementById("dataPlan").value || "100MB";
   const price = DATA_PRICES[selectedDataNetwork][plan];
 
   msg.style.color = "#dc2626";
