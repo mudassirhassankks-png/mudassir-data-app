@@ -153,13 +153,11 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="box">
       <p>Current Balance</p>
       <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
-      <div class="notice">Transfer money to your permanent account number below at any time. Your balance will increase automatically.</div>
-      <div id="accountBox"><p>Loading your account number...</p></div>
-      <button class="lightBtn" onclick="loadMyAccount()">Refresh Account Number</button>
+      <div class="notice">Your permanent account number is coming soon. For now, fund your wallet with the Paystack button below. You can pay by bank transfer or card there.</div>
+      <div id="accountBox"></div>
       <p id="accountMsg" class="msg"></p>
     </div>
     <div class="box">
-      <div class="notice">Or pay with card through Paystack.</div>
       <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
       <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
       <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet</button>
@@ -232,8 +230,8 @@ const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 const DATA_PRICES = {
   MTN:       { "100MB":120, "200MB":170, "500MB":320, "1GB":450, "2GB":850,  "5GB":2000 },
   Glo:       { "100MB":100, "200MB":150, "500MB":250, "1GB":390, "2GB":750,  "5GB":1750 },
-  Airtel:    { "100MB":120, "200MB":180, "500MB":300, "1GB":450, "2GB":900,  "5GB":2200 },
-  "9mobile": { "100MB":120, "200MB":180, "500MB":310, "1GB":460, "2GB":920,  "5GB":2250 }
+  Airtel:    { "100MB":120, "200MB":180, "500MB":300, "1GB":520, "2GB":1040, "5GB":2600 },
+  "9mobile": { "100MB":120, "200MB":180, "500MB":310, "1GB":530, "2GB":1060, "5GB":2650 }
 };
 
 const app = initializeApp(firebaseConfig);
@@ -245,7 +243,6 @@ let userData = null;
 let selectedDataNetwork = "MTN";
 let selectedAirtimeNetwork = "MTN";
 let isOrdering = false;
-let accountLoaded = false;
 
 const networks = [
   {name:"MTN", cls:"mtn", label:"MTN"},
@@ -304,7 +301,6 @@ window.showPage = function(id){
   document.querySelectorAll(".bottom div").forEach(x => x.classList.remove("active"));
   const nav = document.getElementById("nav-" + id);
   if(nav) nav.classList.add("active");
-  if(id === "walletPage" && !accountLoaded) loadMyAccount();
   window.scrollTo(0,0);
 };
 window.comingSoon = name => alert(name + " will be connected soon.");
@@ -345,7 +341,6 @@ window.logout = () => signOut(auth);
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
-  accountLoaded = false;
   if(!user){
     document.getElementById("authPage").classList.remove("hidden");
     document.getElementById("appPage").classList.add("hidden");
@@ -404,7 +399,6 @@ async function callBackend(path, body){
 }
 
 function showAccount(a){
-  accountLoaded = true;
   document.getElementById("accountBox").innerHTML = `
     <p style="color:#64748b;font-size:14px">${a.bankName}</p>
     <p class="acctNum">${a.accountNumber}</p>
@@ -415,20 +409,6 @@ window.copyAccount = function(num){
   if(navigator.clipboard) navigator.clipboard.writeText(num);
   document.getElementById("accountMsg").style.color = "#059669";
   document.getElementById("accountMsg").textContent = "Account number copied.";
-};
-window.loadMyAccount = async function(){
-  if(!currentUser) return;
-  const msg = document.getElementById("accountMsg");
-  msg.style.color = "#0369a1";
-  msg.textContent = "Loading your account number...";
-  try{
-    const d = await callBackend("/api/my-account", {});
-    showAccount(d.account);
-    msg.textContent = "";
-  }catch(e){
-    msg.style.color = "#dc2626";
-    msg.textContent = e.message;
-  }
 };
 
 window.setPin = async function(){
