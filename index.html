@@ -37,7 +37,7 @@ h1,h2{text-align:center;color:#0369a1}
 .service span{font-size:12.5px;font-weight:bold;color:#334155}
 .page{padding:22px 18px}
 .page h2{text-align:left;margin-bottom:16px}
-.box{background:#fff;padding:20px;border-radius:20px;box-shadow:0 4px 14px rgba(2,132,199,.10)}
+.box{background:#fff;padding:20px;border-radius:20px;box-shadow:0 4px 14px rgba(2,132,199,.10);margin-bottom:16px}
 .networks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
 .network{text-align:center;cursor:pointer}
 .network .circle{width:62px;height:62px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;border:3px solid transparent;transition:transform .15s}
@@ -60,6 +60,7 @@ h1,h2{text-align:center;color:#0369a1}
 .stat{background:#f0f9ff;border-radius:14px;padding:14px;margin-bottom:10px}
 .stat p{color:#64748b;font-size:13px}
 .stat b{font-size:22px;color:#0369a1}
+.acctNum{font-size:28px;font-weight:bold;color:#0369a1;letter-spacing:1px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -128,6 +129,7 @@ h1,h2{text-align:center;color:#0369a1}
       <input id="dataPhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
       <select id="dataPlan" onchange="updateDataPrice()"></select>
       <p id="dataPrice" style="font-weight:bold;color:#0369a1;margin:8px 0"></p>
+      <input id="dataPin" type="password" inputmode="numeric" maxlength="4" placeholder="Transaction PIN (4 digits)">
       <button id="buyDataBtn" class="btn" onclick="buyData()">Buy Data</button>
       <p id="dataMsg" class="msg"></p>
     </div>
@@ -140,6 +142,7 @@ h1,h2{text-align:center;color:#0369a1}
       <div class="networks" id="airtimeNetworks"></div>
       <input id="airtimePhone" type="tel" placeholder="Phone number (e.g. 08012345678)">
       <input id="airtimeAmount" type="number" placeholder="Amount (min ₦50)" min="50">
+      <input id="airtimePin" type="password" inputmode="numeric" maxlength="4" placeholder="Transaction PIN (4 digits)">
       <button id="buyAirtimeBtn" class="btn" onclick="buyAirtime()">Buy Airtime</button>
       <p id="airtimeMsg" class="msg"></p>
     </div>
@@ -150,7 +153,13 @@ h1,h2{text-align:center;color:#0369a1}
     <div class="box">
       <p>Current Balance</p>
       <h2 id="walletBalance" style="text-align:left;margin-bottom:14px">₦0.00</h2>
-      <div class="notice">You will be taken to Paystack to pay securely. After payment, your balance will increase.</div>
+      <div class="notice">Transfer money to your permanent account number below at any time. Your balance will increase automatically.</div>
+      <div id="accountBox"><p>Loading your account number...</p></div>
+      <button class="lightBtn" onclick="loadMyAccount()">Refresh Account Number</button>
+      <p id="accountMsg" class="msg"></p>
+    </div>
+    <div class="box">
+      <div class="notice">Or pay with card through Paystack.</div>
       <label style="font-size:14px;font-weight:bold;color:#0369a1">Enter Amount (₦)</label>
       <input id="fundAmount" type="number" placeholder="e.g. 1000" min="100">
       <button id="fundBtn" class="btn" onclick="payWithPaystack()">Fund Wallet</button>
@@ -169,7 +178,17 @@ h1,h2{text-align:center;color:#0369a1}
       <p><b>Name:</b> <span id="profileName"></span></p><br>
       <p><b>Email:</b> <span id="profileEmail"></span></p><br>
       <p><b>Phone:</b> <span id="profilePhone"></span></p>
-      <button class="btn" onclick="showPage('adminPage')" style="background:#0369a1">Admin Profit</button>
+    </div>
+    <div class="box">
+      <b>Transaction PIN</b>
+      <p id="pinStatus" style="color:#64748b;font-size:14px;margin:8px 0"></p>
+      <input id="currentPin" type="password" inputmode="numeric" maxlength="4" placeholder="Current PIN (if you have one)">
+      <input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN (4 digits)">
+      <button id="setPinBtn" class="btn" onclick="setPin()">Save PIN</button>
+      <p id="pinMsg" class="msg"></p>
+    </div>
+    <div class="box">
+      <button class="btn" onclick="showPage('adminPage')" style="background:#0369a1;margin-top:0">Admin Profit</button>
       <button class="btn" onclick="logout()" style="background:#dc2626">Logout</button>
     </div>
   </div>
@@ -211,10 +230,10 @@ const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
 // Must match PRICES in the backend exactly
 const DATA_PRICES = {
-  MTN:       { "100MB":150, "200MB":200, "500MB":350, "1GB":500, "2GB":950,  "5GB":2200 },
-  Glo:       { "100MB":120, "200MB":180, "500MB":300, "1GB":420, "2GB":800,  "5GB":1900 },
-  Airtel:    { "100MB":150, "200MB":220, "500MB":380, "1GB":580, "2GB":1100, "5GB":2500 },
-  "9mobile": { "100MB":150, "200MB":220, "500MB":390, "1GB":590, "2GB":1150, "5GB":2600 }
+  MTN:       { "100MB":120, "200MB":170, "500MB":320, "1GB":450, "2GB":850,  "5GB":2000 },
+  Glo:       { "100MB":100, "200MB":150, "500MB":250, "1GB":390, "2GB":750,  "5GB":1750 },
+  Airtel:    { "100MB":120, "200MB":180, "500MB":300, "1GB":450, "2GB":900,  "5GB":2200 },
+  "9mobile": { "100MB":120, "200MB":180, "500MB":310, "1GB":460, "2GB":920,  "5GB":2250 }
 };
 
 const app = initializeApp(firebaseConfig);
@@ -226,6 +245,7 @@ let userData = null;
 let selectedDataNetwork = "MTN";
 let selectedAirtimeNetwork = "MTN";
 let isOrdering = false;
+let accountLoaded = false;
 
 const networks = [
   {name:"MTN", cls:"mtn", label:"MTN"},
@@ -284,6 +304,7 @@ window.showPage = function(id){
   document.querySelectorAll(".bottom div").forEach(x => x.classList.remove("active"));
   const nav = document.getElementById("nav-" + id);
   if(nav) nav.classList.add("active");
+  if(id === "walletPage" && !accountLoaded) loadMyAccount();
   window.scrollTo(0,0);
 };
 window.comingSoon = name => alert(name + " will be connected soon.");
@@ -324,6 +345,7 @@ window.logout = () => signOut(auth);
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
+  accountLoaded = false;
   if(!user){
     document.getElementById("authPage").classList.remove("hidden");
     document.getElementById("appPage").classList.add("hidden");
@@ -345,6 +367,10 @@ onAuthStateChanged(auth, async user => {
     document.getElementById("profileName").textContent = userData.name || "";
     document.getElementById("profileEmail").textContent = userData.email || user.email;
     document.getElementById("profilePhone").textContent = userData.phone || "";
+    document.getElementById("pinStatus").textContent = userData.hasPin
+      ? "You already have a PIN. Enter current PIN to change it."
+      : "You have no PIN yet. Create one before buying data or airtime.";
+    if(userData.virtualAccount) showAccount(userData.virtualAccount);
   });
   const txQuery = query(collection(db,"users",user.uid,"transactions"),orderBy("createdAt","desc"));
   onSnapshot(txQuery, s => {
@@ -376,6 +402,57 @@ async function callBackend(path, body){
   if(!r.ok) throw new Error(d.error || d.message || "Server error");
   return d;
 }
+
+function showAccount(a){
+  accountLoaded = true;
+  document.getElementById("accountBox").innerHTML = `
+    <p style="color:#64748b;font-size:14px">${a.bankName}</p>
+    <p class="acctNum">${a.accountNumber}</p>
+    <p><b>${a.accountName}</b></p>
+    <button class="lightBtn" style="margin:12px 0" onclick="copyAccount('${a.accountNumber}')">Copy Account Number</button>`;
+}
+window.copyAccount = function(num){
+  if(navigator.clipboard) navigator.clipboard.writeText(num);
+  document.getElementById("accountMsg").style.color = "#059669";
+  document.getElementById("accountMsg").textContent = "Account number copied.";
+};
+window.loadMyAccount = async function(){
+  if(!currentUser) return;
+  const msg = document.getElementById("accountMsg");
+  msg.style.color = "#0369a1";
+  msg.textContent = "Loading your account number...";
+  try{
+    const d = await callBackend("/api/my-account", {});
+    showAccount(d.account);
+    msg.textContent = "";
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }
+};
+
+window.setPin = async function(){
+  const msg = document.getElementById("pinMsg");
+  const btn = document.getElementById("setPinBtn");
+  const pin = document.getElementById("newPin").value.trim();
+  const currentPin = document.getElementById("currentPin").value.trim();
+  if(!/^\d{4}$/.test(pin)){
+    msg.style.color = "#dc2626";
+    msg.textContent = "New PIN must be 4 digits.";
+    return;
+  }
+  btn.disabled = true;
+  try{
+    const d = await callBackend("/api/set-pin", {pin, currentPin});
+    document.getElementById("newPin").value = "";
+    document.getElementById("currentPin").value = "";
+    msg.style.color = "#059669";
+    msg.textContent = d.message || "Transaction PIN saved.";
+  }catch(e){
+    msg.style.color = "#dc2626";
+    msg.textContent = e.message;
+  }finally{ btn.disabled = false; }
+};
 
 window.loadProfit = async function(){
   const msg = document.getElementById("adminMsg");
@@ -435,10 +512,12 @@ window.buyData = async function(){
   const btn = document.getElementById("buyDataBtn");
   const phone = cleanPhone(document.getElementById("dataPhone").value);
   const plan = document.getElementById("dataPlan").value || "100MB";
+  const pin = document.getElementById("dataPin").value.trim();
   const price = DATA_PRICES[selectedDataNetwork][plan];
 
   msg.style.color = "#dc2626";
   if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
+  if(!/^\d{4}$/.test(pin)) return msg.textContent = "Enter your 4-digit transaction PIN. Set it in Profile first.";
   if((userData?.balance || 0) < price) return msg.textContent = "Insufficient balance. Fund your wallet first.";
 
   isOrdering = true;
@@ -448,8 +527,9 @@ window.buyData = async function(){
   msg.textContent = "Processing, please wait...";
 
   try{
-    const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone});
+    const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone, pin});
     document.getElementById("dataPhone").value = "";
+    document.getElementById("dataPin").value = "";
     msg.style.color = "#059669";
     msg.textContent = d.message || `Success! ${selectedDataNetwork} ${plan} sent to ${phone}.`;
   }catch(e){
@@ -468,10 +548,12 @@ window.buyAirtime = async function(){
   const btn = document.getElementById("buyAirtimeBtn");
   const phone = cleanPhone(document.getElementById("airtimePhone").value);
   const amount = Number(document.getElementById("airtimeAmount").value);
+  const pin = document.getElementById("airtimePin").value.trim();
 
   msg.style.color = "#dc2626";
   if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
   if(!amount || amount < 50) return msg.textContent = "Minimum airtime amount is ₦50.";
+  if(!/^\d{4}$/.test(pin)) return msg.textContent = "Enter your 4-digit transaction PIN. Set it in Profile first.";
   if((userData?.balance || 0) < amount) return msg.textContent = "Insufficient balance. Fund your wallet first.";
 
   isOrdering = true;
@@ -481,9 +563,10 @@ window.buyAirtime = async function(){
   msg.textContent = "Processing, please wait...";
 
   try{
-    const d = await callBackend("/api/buy-airtime", {network: selectedAirtimeNetwork, amount, phone});
+    const d = await callBackend("/api/buy-airtime", {network: selectedAirtimeNetwork, amount, phone, pin});
     document.getElementById("airtimePhone").value = "";
     document.getElementById("airtimeAmount").value = "";
+    document.getElementById("airtimePin").value = "";
     msg.style.color = "#059669";
     msg.textContent = d.message || `Success! ${money(amount)} ${selectedAirtimeNetwork} airtime sent to ${phone}.`;
   }catch(e){
