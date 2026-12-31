@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mai Sudan Data App</title>
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0284c7">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -109,7 +109,7 @@ h1,h2{text-align:center;color:#0369a1}
       </div>
     </div>
     <div class="section">
-      <button id="installBtn" class="btn hidden" onclick="installApp()" style="margin-top:0">📲 Install App</button>
+      <button id="installBtn" class="btn" onclick="installApp()" style="margin-top:0">📲 Install App</button>
     </div>
     <div class="section">
       <h3>Our Services</h3>
@@ -233,7 +233,6 @@ const firebaseConfig = {
 
 const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
-// Must match PRICES in the backend exactly
 const DATA_PRICES = {
   MTN:       { "100MB":120, "200MB":170, "500MB":320, "1GB":450, "2GB":850,  "5GB":2000, "10GB":3900, "20GB":7600 },
   Glo:       { "100MB":100, "200MB":150, "500MB":250, "1GB":390, "2GB":750,  "5GB":1750, "10GB":3400, "20GB":6600 },
@@ -501,18 +500,15 @@ window.buyData = async function(){
   const plan = document.getElementById("dataPlan").value || "100MB";
   const pin = document.getElementById("dataPin").value.trim();
   const price = DATA_PRICES[selectedDataNetwork][plan];
-
   msg.style.color = "#dc2626";
   if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
   if(!/^\d{4}$/.test(pin)) return msg.textContent = "Enter your 4-digit transaction PIN. Set it in Profile first.";
   if((userData?.balance || 0) < price) return msg.textContent = "Insufficient balance. Fund your wallet first.";
-
   isOrdering = true;
   btn.disabled = true;
   btn.textContent = "Processing...";
   msg.style.color = "#0369a1";
   msg.textContent = "Processing, please wait...";
-
   try{
     const d = await callBackend("/api/buy-data", {network: selectedDataNetwork, plan, phone, pin});
     document.getElementById("dataPhone").value = "";
@@ -536,19 +532,16 @@ window.buyAirtime = async function(){
   const phone = cleanPhone(document.getElementById("airtimePhone").value);
   const amount = Number(document.getElementById("airtimeAmount").value);
   const pin = document.getElementById("airtimePin").value.trim();
-
   msg.style.color = "#dc2626";
   if(!/^0[789][01]\d{8}$/.test(phone)) return msg.textContent = "Enter a correct 11-digit phone number.";
   if(!amount || amount < 50) return msg.textContent = "Minimum airtime amount is ₦50.";
   if(!/^\d{4}$/.test(pin)) return msg.textContent = "Enter your 4-digit transaction PIN. Set it in Profile first.";
   if((userData?.balance || 0) < amount) return msg.textContent = "Insufficient balance. Fund your wallet first.";
-
   isOrdering = true;
   btn.disabled = true;
   btn.textContent = "Processing...";
   msg.style.color = "#0369a1";
   msg.textContent = "Processing, please wait...";
-
   try{
     const d = await callBackend("/api/buy-airtime", {network: selectedAirtimeNetwork, amount, phone, pin});
     document.getElementById("airtimePhone").value = "";
@@ -567,19 +560,23 @@ window.buyAirtime = async function(){
 };
 
 // Install app (PWA)
-if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 let installPrompt = null;
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault();
   installPrompt = e;
-  document.getElementById("installBtn").classList.remove("hidden");
+});
+window.addEventListener("appinstalled", () => {
+  document.getElementById("installBtn").classList.add("hidden");
 });
 window.installApp = async function(){
-  if(!installPrompt) return alert("Open Chrome menu and tap Install app.");
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt = null;
-  document.getElementById("installBtn").classList.add("hidden");
+  if(installPrompt){
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+  }else{
+    alert("Tap the 3 dots at the top of Chrome, then tap Install app or Add to Home screen.");
+  }
 };
 </script>
 </body>
