@@ -230,11 +230,12 @@ const firebaseConfig = {
 
 const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
-// Must match PRICES in the backend exactly
+// Must match PRICES in the backend exactly.
+// Only sizes ClubKonnect actually has: MTN from 500MB, Glo from 200MB, Airtel from 300MB.
 const DATA_PRICES = {
-  MTN:       { "100MB":80,  "200MB":150, "500MB":280, "1GB":470, "2GB":920,  "5GB":2250, "10GB":4400, "20GB":8600 },
-  Glo:       { "100MB":70,  "200MB":130, "500MB":230, "1GB":380, "2GB":740,  "5GB":1800, "10GB":3500, "20GB":6900 },
-  Airtel:    { "100MB":100, "200MB":170, "500MB":320, "1GB":540, "2GB":1060, "5GB":2600, "10GB":5100, "20GB":10100 },
+  MTN:       { "500MB":320, "1GB":620, "2GB":1220, "5GB":3000, "10GB":5900, "20GB":11800 },
+  Glo:       { "200MB":130, "500MB":230, "1GB":380, "2GB":740,  "5GB":1800, "10GB":3500, "20GB":6900 },
+  Airtel:    { "300MB":190, "500MB":320, "1GB":540, "2GB":1060, "5GB":2600, "10GB":5100, "20GB":10100 },
   "9mobile": { "100MB":110, "200MB":180, "500MB":340, "1GB":550, "2GB":1080, "5GB":2650, "10GB":5200, "20GB":10300 }
 };
 
@@ -265,8 +266,9 @@ function renderPlans(){
   updateDataPrice();
 }
 window.updateDataPrice = function(){
-  const plan = document.getElementById("dataPlan").value || "100MB";
-  const price = DATA_PRICES[selectedDataNetwork][plan] || 0;
+  const plans = DATA_PRICES[selectedDataNetwork];
+  const plan = document.getElementById("dataPlan").value || Object.keys(plans)[0];
+  const price = plans[plan] || 0;
   document.getElementById("dataPrice").textContent =
     selectedDataNetwork + " " + plan + " - " + money(price);
 };
@@ -496,7 +498,7 @@ window.buyData = async function(){
   const msg = document.getElementById("dataMsg");
   const btn = document.getElementById("buyDataBtn");
   const phone = cleanPhone(document.getElementById("dataPhone").value);
-  const plan = document.getElementById("dataPlan").value || "100MB";
+  const plan = document.getElementById("dataPlan").value;
   const pin = document.getElementById("dataPin").value.trim();
   const price = DATA_PRICES[selectedDataNetwork][plan];
   msg.style.color = "#dc2626";
