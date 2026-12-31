@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mai Sudan Data App</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0284c7">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -109,7 +106,7 @@ h1,h2{text-align:center;color:#0369a1}
       </div>
     </div>
     <div class="section">
-      <button id="installBtn" class="btn" onclick="installApp()" style="margin-top:0">📲 Install App</button>
+      <button class="btn" onclick="installApp()" style="margin-top:0">📲 Install App</button>
     </div>
     <div class="section">
       <h3>Our Services</h3>
@@ -310,6 +307,7 @@ window.showPage = function(id){
   window.scrollTo(0,0);
 };
 window.comingSoon = name => alert(name + " will be connected soon.");
+window.installApp = () => alert("Tap the 3 dots at the top of Chrome, then tap Add to Home screen.");
 function setMsg(text){ document.getElementById("authMsg").textContent = text; }
 function cleanPhone(p){ return String(p || "").replace(/\D/g, ""); }
 
@@ -556,26 +554,6 @@ window.buyAirtime = async function(){
     isOrdering = false;
     btn.disabled = false;
     btn.textContent = "Buy Airtime";
-  }
-};
-
-// Install app (PWA)
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-let installPrompt = null;
-window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault();
-  installPrompt = e;
-});
-window.addEventListener("appinstalled", () => {
-  document.getElementById("installBtn").classList.add("hidden");
-});
-window.installApp = async function(){
-  if(installPrompt){
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt = null;
-  }else{
-    alert("Tap the 3 dots at the top of Chrome, then tap Install app or Add to Home screen.");
   }
 };
 </script>
