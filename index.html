@@ -106,9 +106,6 @@ h1,h2{text-align:center;color:#0369a1}
       </div>
     </div>
     <div class="section">
-      <button class="btn" onclick="installApp()" style="margin-top:0">📲 Install App</button>
-    </div>
-    <div class="section">
       <h3>Our Services</h3>
       <div class="grid">
         <div class="service" onclick="showPage('dataPage')"><div class="ic">📶</div><span>Data</span></div>
@@ -231,12 +228,14 @@ const firebaseConfig = {
 const BACKEND_URL = "https://mudassir-data-backend.onrender.com";
 
 // Must match PRICES in the backend exactly.
-// Only sizes ClubKonnect actually has: MTN from 500MB, Glo from 200MB, Airtel from 300MB.
 const DATA_PRICES = {
   MTN:       { "500MB":320, "1GB":620, "2GB":1220, "5GB":3000, "10GB":5900, "20GB":11800 },
-  Glo:       { "200MB":130, "500MB":230, "1GB":380, "2GB":740,  "5GB":1800, "10GB":3500, "20GB":6900 },
+  Glo:       { "500MB":280, "1GB":430, "3GB":1450, "5GB":1450 },
   Airtel:    { "300MB":190, "500MB":320, "1GB":540, "2GB":1060, "5GB":2600, "10GB":5100, "20GB":10100 },
   "9mobile": { "100MB":110, "200MB":180, "500MB":340, "1GB":550, "2GB":1080, "5GB":2650, "10GB":5200, "20GB":10300 }
+};
+const DATA_VALIDITY = {
+  Glo: { "500MB":"30 days", "1GB":"7 days", "3GB":"7 days", "5GB":"3 days" }
 };
 
 const app = initializeApp(firebaseConfig);
@@ -257,12 +256,16 @@ const networks = [
 ];
 
 function money(n){ return "₦" + Number(n || 0).toLocaleString("en-NG",{minimumFractionDigits:2}); }
+function planLabel(plan){
+  const v = DATA_VALIDITY[selectedDataNetwork] && DATA_VALIDITY[selectedDataNetwork][plan];
+  return v ? plan + " (" + v + ")" : plan;
+}
 
 function renderPlans(){
   const plans = DATA_PRICES[selectedDataNetwork];
   document.getElementById("dataPlan").innerHTML =
     Object.keys(plans).map(p =>
-      `<option value="${p}">${p} - ${money(plans[p])}</option>`).join("");
+      `<option value="${p}">${planLabel(p)} - ${money(plans[p])}</option>`).join("");
   updateDataPrice();
 }
 window.updateDataPrice = function(){
@@ -270,7 +273,7 @@ window.updateDataPrice = function(){
   const plan = document.getElementById("dataPlan").value || Object.keys(plans)[0];
   const price = plans[plan] || 0;
   document.getElementById("dataPrice").textContent =
-    selectedDataNetwork + " " + plan + " - " + money(price);
+    selectedDataNetwork + " " + planLabel(plan) + " - " + money(price);
 };
 
 function renderNetworks(id, type){
@@ -310,7 +313,6 @@ window.showPage = function(id){
   window.scrollTo(0,0);
 };
 window.comingSoon = name => alert(name + " will be connected soon.");
-window.installApp = () => alert("Tap the 3 dots at the top of Chrome, then tap Add to Home screen.");
 function setMsg(text){ document.getElementById("authMsg").textContent = text; }
 function cleanPhone(p){ return String(p || "").replace(/\D/g, ""); }
 
